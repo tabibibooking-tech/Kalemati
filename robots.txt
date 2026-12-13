@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tabibibooking-tech.github.io/Kalemati/sitemap.xml

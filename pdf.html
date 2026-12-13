@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>أدوات PDF: دمج وتقسيم وضغط وإضافة صور — كلماتي</title>
+  <meta name="description" content="دمج ملفات PDF، تقسيم ملف لصفحات، ضغط الحجم، تحويل الصور إلى PDF، وإضافة صورة داخل ملف موجود. كل العمليات على جهازك بدون رفع الملفات.">
+  <link rel="canonical" href="https://tabibibooking-tech.github.io/Kalemati/pdf.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="أدوات PDF: دمج وتقسيم وضغط وإضافة صور — كلماتي">
+  <meta property="og:description" content="خمس أدوات PDF تعمل داخل المتصفح، وملفاتك لا تُرفع إلى أي خادم.">
+  <meta property="og:url" content="https://tabibibooking-tech.github.io/Kalemati/pdf.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23245b52'/%3E%3Cpath d='M20 44V20h6l12 15V20h6v24h-6L26 29v15z' fill='%23f7f5ef'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/vendor/pdf-lib.min.js" defer></script>
+  <script src="assets/vendor/pdf.min.js" defer></script>
+  <script src="assets/vendor/jszip.min.js" defer></script>
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/pdf.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "هل ملفات PDF تُرفع إلى خادم؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. الملفات تُقرأ وتُعدّل داخل المتصفح على جهازك، ولا تُرسل إلى أي خادم ولا تُحفظ بعد إغلاق الصفحة."}},
+      {"@type": "Question", "name": "هل ضغط PDF بيخلي النص غير قابل للتحديد؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم في الوضع الحالي. الضغط يعيد رسم كل صفحة كصورة بجودة أقل، فالنص يبقى مرئيًا لكنه لا يبقى قابلًا للتحديد أو البحث. الملف الأصلي عندك لا يتغيّر."}},
+      {"@type": "Question", "name": "ليه الأداة ما بتفتحش ملف محمي بكلمة سر؟", "acceptedAnswer": {"@type": "Answer", "text": "الملفات المشفّرة بكلمة سر تحتاج فك التشفير أولًا، والأداة لا تطلب منك كلمة السر ولا تحاول كسرها. افتح الملف في قارئ PDF وصدّره من جديد بدون حماية، ثم استخدمه هنا."}},
+      {"@type": "Question", "name": "هل في حد أقصى لحجم الملف؟", "acceptedAnswer": {"@type": "Answer", "text": "لا يوجد حد ثابت من الموقع، لكن الحد العملي هو ذاكرة المتصفح على جهازك. ملفات PDF الكبيرة جدًا أو ذات الصفحات الكثيرة قد تحتاج وقتًا أطول."}}
+    ]
+  }
+  </script>
+</head>
+<body class="tool-page">
+  <a class="skip-link" href="#pdf-tools">انتقل إلى أدوات PDF</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="كلماتي — الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">كلماتي</span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#tools">الأدوات</a>
+      <a href="index.html#about">عن الموقع</a>
+      <a class="privacy-link" href="index.html#privacy"><span class="lock-icon" aria-hidden="true">⌑</span> خصوصيتك أولًا</a>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <nav class="crumbs" aria-label="مسار الصفحة">
+      <a href="index.html">كلماتي</a>
+      <span aria-hidden="true">‹</span>
+      <span>أدوات PDF</span>
+    </nav>
+
+    <section class="tool-hero">
+      <p class="eyebrow">الأداة السادسة</p>
+      <h1>أدوات PDF اللي بتشتغل في متصفحك</h1>
+      <p>خمس عمليات على ملفات PDF: تضيف صورة داخل ملف موجود، تحوّل صور إلى PDF، تدمج ملفات، تقسّم ملف لصفحات، أو تصغّر حجم الملف. الملفات بتتقرأ وتتعدّل على جهازك، ومفيش ملف بيترفع لأي خادم.</p>
+      <p class="hero-privacy"><span class="dot" aria-hidden="true"></span> ملفاتك ما بتسيبش المتصفح، ومفيش رفع ولا تخزين.</p>
+    </section>
+
+    <div id="pdf-tools">
+      <div class="tabs" role="tablist" aria-label="اختيار أداة PDF">
+        <button type="button" role="tab" aria-selected="true" data-pane="pane-addimg">صورة داخل PDF</button>
+        <button type="button" role="tab" aria-selected="false" data-pane="pane-images">صور إلى PDF</button>
+        <button type="button" role="tab" aria-selected="false" data-pane="pane-merge">دمج ملفات</button>
+        <button type="button" role="tab" aria-selected="false" data-pane="pane-split">تقسيم ملف</button>
+        <button type="button" role="tab" aria-selected="false" data-pane="pane-compress">ضغط الحجم</button>
+      </div>
+
+      <!-- ١) إضافة صورة داخل PDF -->
+      <section class="tabpane" id="pane-addimg" role="tabpanel" aria-labelledby="tab-addimg">
+        <div class="panel">
+          <div class="panel-head"><strong>إضافة صورة داخل ملف PDF موجود</strong><span>توقيع، ختم، أو شعار</span></div>
+          <div class="panel-body">
+            <div class="row2">
+              <div>
+                <label class="field-label" for="add-pdf">ملف PDF</label>
+                <div class="drop" id="add-drop">
+                  <strong>اختار ملف PDF</strong>
+                  <span>اسحب الملف هنا أو اضغط للاختيار</span>
+                  <input type="file" id="add-pdf" accept="application/pdf,.pdf">
+                </div>
+                <p class="field-hint" id="add-pdf-name">ما فيش ملف مختار</p>
+              </div>
+              <div>
+                <label class="field-label" for="add-img">الصورة</label>
+                <div class="drop" id="add-img-drop">
+                  <strong>اختار صورة</strong>
+                  <span>PNG أو JPG، وخلفية شفافة مدعومة في PNG</span>
+                  <input type="file" id="add-img" accept="image/png,image/jpeg,image/webp">
+                </div>
+                <p class="field-hint" id="add-img-name">ما فيش صورة مختارة</p>
+              </div>
+            </div>
+
+            <div class="row3 mt12">
+              <div>
+                <label class="field-label" for="add-page">رقم الصفحة</label>
+                <input class="inp" id="add-page" type="number" min="1" value="1" dir="ltr">
+              </div>
+              <div>
+                <label class="field-label" for="add-pos">المكان</label>
+                <select class="sel" id="add-pos">
+                  <option value="tl">أعلى اليمين</option>
+                  <option value="tc">أعلى الوسط</option>
+                  <option value="tr">أعلى الشمال</option>
+                  <option value="ml">وسط اليمين</option>
+                  <option value="mc" selected>وسط الصفحة</option>
+                  <option value="mr">وسط الشمال</option>
+                  <option value="bl">أسفل اليمين</option>
+                  <option value="bc">أسفل الوسط</option>
+                  <option value="br">أسفل الشمال</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="add-scale">العرض (٪ من عرض الصفحة)</label>
+                <input class="inp" id="add-scale" type="number" min="5" max="100" value="35" dir="ltr">
+              </div>
+            </div>
+            <div class="row2 mt12">
+              <div>
+                <label class="field-label" for="add-margin">المسافة من الحافة (نقطة)</label>
+                <input class="inp" id="add-margin" type="number" min="0" max="200" value="24" dir="ltr">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn primary" id="addimg-run" type="button">أضف الصورة ونزّل الملف</button>
+            </div>
+            <p class="status" id="add-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٢) صور إلى PDF -->
+      <section class="tabpane" id="pane-images" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head"><strong>تحويل صور إلى ملف PDF</strong><span>صور متعددة بترتيب الاختيار</span></div>
+          <div class="panel-body">
+            <label class="field-label" for="img-input">الصور</label>
+            <div class="drop" id="img-drop">
+              <strong>اختار الصور</strong>
+              <span>PNG أو JPG أو WebP، والترتيب هو ترتيب الاختيار</span>
+              <input type="file" id="img-input" accept="image/*" multiple>
+            </div>
+            <ul class="file-list" id="img-list"></ul>
+
+            <div class="row2 mt12">
+              <div>
+                <label class="field-label" for="img-page">مقاس الصفحة</label>
+                <select class="sel" id="img-page">
+                  <option value="a4" selected>A4</option>
+                  <option value="letter">Letter</option>
+                  <option value="fit">بمقاس الصورة</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="img-margin">الهامش (نقطة)</label>
+                <input class="inp" id="img-margin" type="number" min="0" max="72" value="18" dir="ltr">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn primary" id="img2pdf-run" type="button">أنشئ ملف PDF</button>
+            </div>
+            <p class="status" id="img-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٣) دمج -->
+      <section class="tabpane" id="pane-merge" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head"><strong>دمج ملفات PDF</strong><span>ملفين أو أكثر في ملف واحد</span></div>
+          <div class="panel-body">
+            <label class="field-label" for="merge-input">الملفات</label>
+            <div class="drop" id="merge-drop">
+              <strong>اختار ملفات PDF</strong>
+              <span>اسحب الملفات هنا أو اضغط للاختيار، والترتيب هو ترتيب الدمج</span>
+              <input type="file" id="merge-input" accept="application/pdf,.pdf" multiple>
+            </div>
+            <ul class="file-list" id="merge-list"></ul>
+            <div class="btn-row">
+              <button class="btn primary" id="merge-run" type="button">ادمج ونزّل الملف</button>
+            </div>
+            <p class="status" id="merge-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٤) تقسيم -->
+      <section class="tabpane" id="pane-split" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head"><strong>تقسيم ملف PDF</strong><span>صفحة لكل ملف أو نطاقات تختارها</span></div>
+          <div class="panel-body">
+            <label class="field-label" for="split-input">الملف</label>
+            <div class="drop" id="split-drop">
+              <strong>اختار ملف PDF</strong>
+              اسحب الملف هنا أو اضغط للاختيار
+              <input type="file" id="split-input" accept="application/pdf,.pdf">
+            </div>
+            <ul class="file-list" id="split-list"></ul>
+
+            <div class="row2 mt12">
+              <div>
+                <label class="field-label" for="split-mode">طريقة التقسيم</label>
+                <select class="sel" id="split-mode">
+                  <option value="all" selected>كل صفحة في ملف منفصل</option>
+                  <option value="ranges">نطاقات أحددها</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="split-ranges">النطاقات (مثال: 1-3,5)</label>
+                <input class="inp" id="split-ranges" type="text" dir="ltr" placeholder="1-3,5">
+              </div>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn primary" id="split-run" type="button">اقسم ونزّل</button>
+            </div>
+            <p class="status" id="split-status" role="status" aria-live="polite"></p>
+            <div class="notice"><div>لو التقسيم طلع أكتر من ملف، بينزل في ملف ZIP واحد.</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٥) ضغط -->
+      <section class="tabpane" id="pane-compress" role="tabpanel" hidden>
+        <div class="panel">
+          <div class="panel-head"><strong>ضغط ملف PDF</strong><span>تصغير الحجم للنشر والإرسال</span></div>
+          <div class="panel-body">
+            <label class="field-label" for="cmp-input">الملف</label>
+            <div class="drop" id="cmp-drop">
+              <strong>اختار ملف PDF</strong>
+              اسحب الملف هنا أو اضغط للاختيار
+              <input type="file" id="cmp-input" accept="application/pdf,.pdf">
+            </div>
+            <ul class="file-list" id="cmp-list"></ul>
+
+            <div class="mt12">
+              <label class="field-label" for="cmp-level">مستوى الضغط</label>
+              <select class="sel" id="cmp-level">
+                <option value="screen">أقوى ضغط (96 نقطة/بوصة)</option>
+                <option value="balanced" selected>متوازن (130 نقطة/بوصة)</option>
+                <option value="high">جودة أعلى (170 نقطة/بوصة)</option>
+              </select>
+              <p class="field-hint">الضغط بيعيد رسم كل صفحة كصورة، فالنص مش هيفضل قابل للتحديد أو البحث. الملف الأصلي عندك ما بيتغيّرش.</p>
+            </div>
+
+            <div class="btn-row">
+              <button class="btn primary" id="cmp-run" type="button">اضغط ونزّل الملف</button>
+            </div>
+            <p class="status" id="cmp-status" role="status" aria-live="polite"></p>
+            <div id="cmp-result"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="prose" aria-labelledby="how-heading">
+      <h2 id="how-heading">إزاي تستخدم أدوات PDF</h2>
+      <ol class="steps">
+        <li><span class="n">١</span><span>اختار العملية من التابات فوق: صورة داخل PDF، صور إلى PDF، دمج، تقسيم، أو ضغط.</span></li>
+        <li><span class="n">٢</span><span>اختار الملف أو الملفات من جهازك. الملف بيتقرأ في المتصفح بس، ومفيش رفع لأي مكان.</span></li>
+        <li><span class="n">٣</span><span>اضبط الخيارات (الصفحة، المكان، المقاس، النطاقات) واضغط الزرار. الملف الناتج بينزل على جهازك مباشرة.</span></li>
+      </ol>
+
+      <h2>ملاحظات على كل أداة</h2>
+      <ul>
+        <li><strong>صورة داخل PDF:</strong> بتضيف الصورة في صفحة واحدة تحددها، بمكان من تسعة أماكن وعرض بنسبة من عرض الصفحة. مناسبة للتوقيع أو الختم أو الشعار.</li>
+        <li><strong>صور إلى PDF:</strong> كل صورة بتبقى صفحة، والترتيب هو ترتيب اختيارك. تقدر تختار A4 أو Letter أو مقاس الصورة نفسه.</li>
+        <li><strong>دمج:</strong> بيحافظ على الصفحات بترتيبها داخل الملفات اللي اخترتها.</li>
+        <li><strong>تقسيم:</strong> «كل صفحة في ملف» بيعمل ملف لكل صفحة داخل ZIP، و«نطاقات» بيعمل ملف لكل نطاق زي 1-3.</li>
+        <li><strong>ضغط:</strong> بيقلل حجم الملف عن طريق إعادة رسم الصفحات كصور بجودة أقل. لو الملف نصي بحت ومحتاج النص قابل للتحديد، الأفضل تسيبه زي ما هو.</li>
+      </ul>
+      <div class="notice warn"><div><strong>ملفات محمية بكلمة سر:</strong> الأداة ما بتفتحش الملفات المشفّرة وما بتطلبش كلمة السر. افتح الملف في قارئ PDF وصدّره بدون حماية، وبعدها استخدمه هنا.</div></div>
+    </section>
+
+    <section class="faq-block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">أسئلة متكررة</h2>
+      <div class="faq-list">
+        <details><summary>هل ملفات PDF تُرفع إلى خادم؟</summary><p>لا. الملفات تُقرأ وتُعدّل داخل المتصفح على جهازك، ولا تُرسل إلى أي خادم ولا تُحفظ بعد إغلاق الصفحة.</p></details>
+        <details><summary>هل ضغط PDF بيخلي النص غير قابل للتحديد؟</summary><p>نعم في الوضع الحالي. الضغط يعيد رسم كل صفحة كصورة بجودة أقل، فالنص يبقى مرئيًا لكنه لا يبقى قابلًا للتحديد أو البحث. الملف الأصلي عندك لا يتغيّر.</p></details>
+        <details><summary>ليه الأداة ما بتفتحش ملف محمي بكلمة سر؟</summary><p>الملفات المشفّرة بكلمة سر تحتاج فك التشفير أولًا، والأداة لا تطلب منك كلمة السر ولا تحاول كسرها. افتح الملف في قارئ PDF وصدّره من جديد بدون حماية، ثم استخدمه هنا.</p></details>
+        <details><summary>هل في حد أقصى لحجم الملف؟</summary><p>لا يوجد حد ثابت من الموقع، لكن الحد العملي هو ذاكرة المتصفح على جهازك. ملفات PDF الكبيرة جدًا أو ذات الصفحات الكثيرة قد تحتاج وقتًا أطول.</p></details>
+      </div>
+    </section>
+
+    <nav class="more-tools" aria-label="باقي الأدوات">
+      <p>باقي الأدوات</p>
+      <ul>
+        <li><a href="word-counter.html">عدّاد الكلمات</a></li>
+        <li><a href="tashkeel.html">إزالة التشكيل</a></li>
+        <li><a href="clean-text.html">تنظيف نص الأدوات الذكية</a></li>
+        <li><a href="tafqeet.html">تفقيط الأرقام</a></li>
+        <li><a href="similarity.html">مقارنة نصين</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">كلماتي</span></a>
+    <nav class="footer-nav" aria-label="أدوات الموقع">
+      <a href="word-counter.html">عدّاد الكلمات</a>
+      <a href="tashkeel.html">إزالة التشكيل</a>
+      <a href="clean-text.html">تنظيف النص</a>
+      <a href="tafqeet.html">تفقيط</a>
+      <a href="similarity.html">مقارنة نصين</a>
+      <a href="pdf.html">PDF</a>
+    </nav>
+    <span class="footer-free">مجاني · عربي · على جهازك</span>
+  </footer>
+</body>
+</html>

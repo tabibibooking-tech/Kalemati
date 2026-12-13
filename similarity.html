@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>مقارنة تشابه نصين عربيين — كلماتي</title>
+  <meta name="description" content="الصق نصين وشوف نسبة التشابه بينهم والجمل المتطابقة متظللة في النصين. مقارنة لفظية تعمل داخل متصفحك، بدون رفع أي نص.">
+  <link rel="canonical" href="https://tabibibooking-tech.github.io/Kalemati/similarity.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="مقارنة تشابه نصين عربيين — كلماتي">
+  <meta property="og:description" content="نسبة تشابه بين نصين، مع تظليل الجمل المتطابقة. كل المقارنة في متصفحك.">
+  <meta property="og:url" content="https://tabibibooking-tech.github.io/Kalemati/similarity.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23245b52'/%3E%3Cpath d='M20 44V20h6l12 15V20h6v24h-6L26 29v15z' fill='%23f7f5ef'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/similarity.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "كيف تُحسب نسبة التشابه؟", "acceptedAnswer": {"@type": "Answer", "text": "نقطّع النصين إلى كلمات وجمل، ونتجاهل التشكيل وعلامات الترقيم وكلمات الربط الشائعة، ثم نقارن مجموعة الكلمات المشتركة بمجموع الكلمات المختلفة في النصين. النتيجة نسبة مئوية تعبّر عن التطابق اللفظي."}},
+      {"@type": "Question", "name": "هل هذه الأداة تفحص السرقة الأدبية؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. الأداة تقارن نصين تكتبهما بنفسك ولا تبحث في الإنترنت ولا في أي قاعدة بيانات. هي مقياس تشابه لفظي بين نصين فقط، وليست فحصًا للسرقة الأدبية ولا حكمًا على المصدر."}},
+      {"@type": "Question", "name": "هل يتم رفع النصين؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. المقارنة كلها تتم داخل المتصفح، ولا يُرسل أي من النصين إلى خادم."}},
+      {"@type": "Question", "name": "ليه نسبة التشابه بتطلع مختلفة لو غيرت ترتيب الكلمات؟", "acceptedAnswer": {"@type": "Answer", "text": "لأن الحساب يعتمد على الكلمات المشتركة والجمل المتقاربة، وإعادة الترتيب أو تغيير الصياغة يغيّر الكلمات المشتركة. النسبة تعبير تقريبي عن التشابه، وليست حكمًا نهائيًا."}}
+    ]
+  }
+  </script>
+</head>
+<body class="tool-page">
+  <a class="skip-link" href="#sim-a">انتقل إلى النص الأول</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="كلماتي — الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">كلماتي</span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#tools">الأدوات</a>
+      <a href="index.html#about">عن الموقع</a>
+      <a class="privacy-link" href="index.html#privacy"><span class="lock-icon" aria-hidden="true">⌑</span> خصوصيتك أولًا</a>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <nav class="crumbs" aria-label="مسار الصفحة">
+      <a href="index.html">كلماتي</a>
+      <span aria-hidden="true">‹</span>
+      <span>مقارنة تشابه نصين</span>
+    </nav>
+
+    <section class="tool-hero">
+      <p class="eyebrow">الأداة الخامسة</p>
+      <h1>مقارنة تشابه نصين عربيين</h1>
+      <p>الصق نصين في المساحتين، واضغط «قارن النصين». هتلاقي نسبة التشابه بينهم، وعدد الجمل المتطابقة، والجمل المشتركة متظللة في النصين عشان تشوفها بعينك. المقارنة لفظية وبتحصل في متصفحك بالكامل.</p>
+      <p class="hero-privacy"><span class="dot" aria-hidden="true"></span> النصان ما بيتبعتوش لأي خادم، والمقارنة بتتم على جهازك.</p>
+    </section>
+
+    <div class="panel">
+      <div class="panel-head">
+        <strong>النصان</strong>
+        <div class="toolbar-actions">
+          <button class="text-button" id="sim-sample" type="button">جرّب مثالًا</button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button class="text-button" id="sim-clear" type="button">مسح</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="io-grid">
+          <div class="io-col">
+            <label class="field-label" for="sim-a">النص الأول</label>
+            <textarea class="ta" id="sim-a" dir="auto" placeholder="الصق النص الأول هنا…"></textarea>
+          </div>
+          <div class="io-col">
+            <label class="field-label" for="sim-b">النص الثاني</label>
+            <textarea class="ta" id="sim-b" dir="auto" placeholder="الصق النص الثاني هنا…"></textarea>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="sim-run" type="button">قارن النصين</button>
+          <span class="spacer"></span>
+          <span class="mini-note" style="margin:0">المقارنة لفظية فقط، ومش فحص للسرقة الأدبية</span>
+        </div>
+        <p class="status" id="sim-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><strong>النتيجة</strong><span>نسبة التشابه اللفظي</span></div>
+      <div class="panel-body">
+        <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+          <span class="big-number" id="sim-score">—</span>
+          <span class="big-label">نسبة التشابه بين النصين</span>
+        </div>
+        <div class="meter" aria-hidden="true"><span id="sim-meter"></span></div>
+        <p class="mini-note" id="sim-summary" aria-live="polite">اكتب النصين الأول وبعدين اضغط «قارن النصين».</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><strong>الجمل المتطابقة</strong><span>متظللة في النصين</span></div>
+      <div class="panel-body">
+        <label class="field-label">النص الأول</label>
+        <div class="mark-text" id="sim-out-a"><span class="out-empty">النص الأول يظهر هنا.</span></div>
+        <label class="field-label mt12">النص الثاني</label>
+        <div class="mark-text" id="sim-out-b"><span class="out-empty">النص الثاني يظهر هنا.</span></div>
+        <div class="hl-legend"><span><i class="a"></i>جملة في النص الأول ليها مقابل في النص الثاني</span><span><i class="b"></i>جملة في النص الثاني ليها مقابل في النص الأول</span></div>
+      </div>
+    </div>
+
+    <section class="prose" aria-labelledby="how-heading">
+      <h2 id="how-heading">إزاي تستخدم الأداة</h2>
+      <ol class="steps">
+        <li><span class="n">١</span><span>الصق النص الأول في المساحة اليمين، والنص الثاني في المساحة الشمال.</span></li>
+        <li><span class="n">٢</span><span>اضغط «قارن النصين».</span></li>
+        <li><span class="n">٣</span><span>شوف النسبة، وعدد الجمل المتطابقة، والجمل المتظللة تحت عشان تعرف فين التشابه بالظبط.</span></li>
+      </ol>
+
+      <h2>إيه اللي بتقيسه الأداة؟</h2>
+      <p>الأداة بتقسم النصين لجمل، وبتشيل التشكيل وعلامات الترقيم وكلمات الربط الشائعة زي «من، في، على، الذي»، وبتقارن الكلمات الباقية. النسبة النهائية هي نسبة الكلمات المشتركة من إجمالي الكلمات المختلفة في النصين. جملة في النص الأول بتتحسب «متطابقة» لو فيه جملة في النص الثاني بتشترك معاها في معظم كلماتها.</p>
+      <p>الأداة مفيدة في حالات عملية: مقارنة نسخة قديمة وجديدة من نفس المقال، أو مراجعة نصين كتبتهم بنفسك، أو معرفة إذا كان رد الأداة الذكية أعاد صياغة اللي كتبته. وهي مش بديل عن أي فحص أكاديمي، ولا بتقول إن حد سرق نص حد.</p>
+      <div class="notice"><div><strong>مهم:</strong> الأداة تقارن النصين اللي انت بتلصقهم بس، ومش بتبحث في الإنترنت ولا في أي قاعدة بيانات. النتيجة مقياس تشابه لفظي، مش حكم على المصدر أو على النية.</div></div>
+    </section>
+
+    <section class="faq-block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">أسئلة متكررة</h2>
+      <div class="faq-list">
+        <details><summary>كيف تُحسب نسبة التشابه؟</summary><p>نقطّع النصين إلى كلمات وجمل، ونتجاهل التشكيل وعلامات الترقيم وكلمات الربط الشائعة، ثم نقارن مجموعة الكلمات المشتركة بمجموع الكلمات المختلفة في النصين. النتيجة نسبة مئوية تعبّر عن التطابق اللفظي.</p></details>
+        <details><summary>هل هذه الأداة تفحص السرقة الأدبية؟</summary><p>لا. الأداة تقارن نصين تكتبهما بنفسك ولا تبحث في الإنترنت ولا في أي قاعدة بيانات. هي مقياس تشابه لفظي بين نصين فقط، وليست فحصًا للسرقة الأدبية ولا حكمًا على المصدر.</p></details>
+        <details><summary>هل يتم رفع النصين؟</summary><p>لا. المقارنة كلها تتم داخل المتصفح، ولا يُرسل أي من النصين إلى خادم.</p></details>
+        <details><summary>ليه نسبة التشابه بتطلع مختلفة لو غيرت ترتيب الكلمات؟</summary><p>لأن الحساب يعتمد على الكلمات المشتركة والجمل المتقاربة، وإعادة الترتيب أو تغيير الصياغة يغيّر الكلمات المشتركة. النسبة تعبير تقريبي عن التشابه، وليست حكمًا نهائيًا.</p></details>
+      </div>
+    </section>
+
+    <nav class="more-tools" aria-label="باقي الأدوات">
+      <p>باقي الأدوات</p>
+      <ul>
+        <li><a href="word-counter.html">عدّاد الكلمات</a></li>
+        <li><a href="tashkeel.html">إزالة التشكيل</a></li>
+        <li><a href="clean-text.html">تنظيف نص الأدوات الذكية</a></li>
+        <li><a href="tafqeet.html">تفقيط الأرقام</a></li>
+        <li><a href="pdf.html">أدوات PDF</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">كلماتي</span></a>
+    <nav class="footer-nav" aria-label="أدوات الموقع">
+      <a href="word-counter.html">عدّاد الكلمات</a>
+      <a href="tashkeel.html">إزالة التشكيل</a>
+      <a href="clean-text.html">تنظيف النص</a>
+      <a href="tafqeet.html">تفقيط</a>
+      <a href="similarity.html">مقارنة نصين</a>
+      <a href="pdf.html">PDF</a>
+    </nav>
+    <span class="footer-free">مجاني · عربي · على جهازك</span>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>إزالة التشكيل من النص العربي — كلماتي</title>
+  <meta name="description" content="أداة تشيل التشكيل (الحركات) والتطويل من النص العربي في لحظة، مع خيار لعلامات الوقف القرآني. تعمل داخل متصفحك والنص لا يُرفع.">
+  <link rel="canonical" href="https://tabibibooking-tech.github.io/Kalemati/tashkeel.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="إزالة التشكيل من النص العربي — كلماتي">
+  <meta property="og:description" content="شيل الحركات والتطويل من نصك العربي بضغطة، وانسخ النص الناتج أو نزّله.">
+  <meta property="og:url" content="https://tabibibooking-tech.github.io/Kalemati/tashkeel.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23245b52'/%3E%3Cpath d='M20 44V20h6l12 15V20h6v24h-6L26 29v15z' fill='%23f7f5ef'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/tashkeel.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "هل تتغير الحروف نفسها عند إزالة التشكيل؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. الأداة تحذف الحركات وعلامات التشكيل والتطويل فقط، والحروف والكلمات تبقى كما هي. الهمزات مثل أ إ آ تبقى لأنها حروف وليست تشكيلًا."}},
+      {"@type": "Question", "name": "ما هي علامات الوقف القرآني؟", "acceptedAnswer": {"@type": "Answer", "text": "هي رموز صغيرة تُستخدم في المصاحف لبيان مواضع الوقف والوصل. لها خيار مستقل في الأداة حتى لا تُحذف بالخطأ من النصوص العادية."}},
+      {"@type": "Question", "name": "هل النص يُرفع إلى خادم؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. الحذف يتم داخل متصفحك مباشرة، ولا يخرج النص من جهازك ولا يُحفظ بعد إغلاق الصفحة."}}
+    ]
+  }
+  </script>
+</head>
+<body class="tool-page">
+  <a class="skip-link" href="#tash-input">انتقل إلى مساحة النص</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="كلماتي — الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">كلماتي</span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#tools">الأدوات</a>
+      <a href="index.html#about">عن الموقع</a>
+      <a class="privacy-link" href="index.html#privacy"><span class="lock-icon" aria-hidden="true">⌑</span> خصوصيتك أولًا</a>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <nav class="crumbs" aria-label="مسار الصفحة">
+      <a href="index.html">كلماتي</a>
+      <span aria-hidden="true">‹</span>
+      <span>إزالة التشكيل</span>
+    </nav>
+
+    <section class="tool-hero">
+      <p class="eyebrow">الأداة الثانية</p>
+      <h1>إزالة التشكيل من النص العربي</h1>
+      <p>الصق نصًا مشكولًا، وهتلاقي النسخة بدون حركات جاهزة تحت على طول. الأداة تحذف الفتحة والضمة والكسرة والسكون والشدّة والتنوين، وعلامات التطويل، وسيب لك خيار منفصل لعلامات الوقف القرآني. الحروف نفسها ما بتتغيّرش.</p>
+      <p class="hero-privacy"><span class="dot" aria-hidden="true"></span> الحذف بيحصل في متصفحك، والنص ما بيخرجش من جهازك.</p>
+    </section>
+
+    <div class="panel">
+      <div class="panel-head">
+        <strong>النص المشكول</strong>
+        <div class="toolbar-actions">
+          <button class="text-button" id="tash-sample" type="button">جرّب مثالًا</button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button class="text-button" id="tash-clear" type="button">مسح</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <label class="field-label" for="tash-input">اكتب أو الصق النص اللي فيه تشكيل</label>
+        <textarea class="ta" id="tash-input" dir="auto" placeholder="مثال: الْعَرَبِيَّةُ لُغَةٌ جَمِيلَةٌ…"></textarea>
+
+        <div class="opt-row mt12">
+          <label class="check"><input type="checkbox" id="opt-harakat" checked> الحركات والتنوين والشدة</label>
+          <label class="check"><input type="checkbox" id="opt-quran" checked> علامات الوقف القرآني</label>
+          <label class="check"><input type="checkbox" id="opt-tatweel" checked> التطويل (ــــ)</label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="tash-run" type="button">شيل التشكيل</button>
+          <button class="btn" id="tash-copy" type="button">نسخ الناتج</button>
+          <button class="btn" id="tash-download" type="button">تنزيل TXT</button>
+          <button class="btn" id="tash-swap" type="button">رجّع الناتج للمساحة</button>
+        </div>
+        <p class="status" id="tash-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel-foot">
+        <span>النتيجة تتحدث وأنت بتكتب</span>
+        <span id="tash-stats"></span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><strong>النص بدون تشكيل</strong><span>جاهز للنسخ</span></div>
+      <div class="panel-body">
+        <div class="out-box" id="tash-output" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <section class="prose" aria-labelledby="how-heading">
+      <h2 id="how-heading">إزاي تستخدم الأداة</h2>
+      <ol class="steps">
+        <li><span class="n">١</span><span>الصق النص المشكول في المساحة العلوية.</span></li>
+        <li><span class="n">٢</span><span>اختار اللي عايز تشيله: الحركات، علامات الوقف القرآني، أو التطويل. الخيارات شغالة افتراضيًا.</span></li>
+        <li><span class="n">٣</span><span>انسخ الناتج أو نزّله كملف TXT، أو رجّعه للمساحة لو عايز تكمّل تعديل عليه.</span></li>
+      </ol>
+
+      <h2>إمتى تحتاج تشيل التشكيل؟</h2>
+      <p>كتير من المحررات والمواقع بتتعامل مع التشكيل كأنه حروف زيادة، فبيأثر على البحث والعدّ والنسخ. لو النص رايح لموقع أو قاعدة بيانات أو برنامج مش بيدعم التشكيل كويس، النسخة الخالية من الحركات بتكون أضمن.</p>
+      <p>وفي الحالة العكسية، لو النص قرآن أو شعر أو نص تعليمي، سيب التشكيل وشيل بس التطويل. عشان كده الخيارات منفصلة.</p>
+      <div class="notice"><div><strong>ملاحظة:</strong> الهمزات (أ، إ، آ) والياء والهاء مش تشكيل، فالأداة ما بتمسحهمش. لو عايز توحيد الهمزات، ده موضوع تاني محتاج مراجعة يدوية.</div></div>
+    </section>
+
+    <section class="faq-block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">أسئلة متكررة</h2>
+      <div class="faq-list">
+        <details><summary>هل تتغير الحروف نفسها عند إزالة التشكيل؟</summary><p>لا. الأداة تحذف الحركات وعلامات التشكيل والتطويل فقط، والحروف والكلمات تبقى كما هي. الهمزات مثل أ إ آ تبقى لأنها حروف وليست تشكيلًا.</p></details>
+        <details><summary>ما هي علامات الوقف القرآني؟</summary><p>هي رموز صغيرة تُستخدم في المصاحف لبيان مواضع الوقف والوصل. لها خيار مستقل في الأداة حتى لا تُحذف بالخطأ من النصوص العادية.</p></details>
+        <details><summary>هل النص يُرفع إلى خادم؟</summary><p>لا. الحذف يتم داخل متصفحك مباشرة، ولا يخرج النص من جهازك ولا يُحفظ بعد إغلاق الصفحة.</p></details>
+      </div>
+    </section>
+
+    <nav class="more-tools" aria-label="باقي الأدوات">
+      <p>باقي الأدوات</p>
+      <ul>
+        <li><a href="word-counter.html">عدّاد الكلمات</a></li>
+        <li><a href="clean-text.html">تنظيف نص الأدوات الذكية</a></li>
+        <li><a href="tafqeet.html">تفقيط الأرقام</a></li>
+        <li><a href="similarity.html">مقارنة نصين</a></li>
+        <li><a href="pdf.html">أدوات PDF</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">كلماتي</span></a>
+    <nav class="footer-nav" aria-label="أدوات الموقع">
+      <a href="word-counter.html">عدّاد الكلمات</a>
+      <a href="tashkeel.html">إزالة التشكيل</a>
+      <a href="clean-text.html">تنظيف النص</a>
+      <a href="tafqeet.html">تفقيط</a>
+      <a href="similarity.html">مقارنة نصين</a>
+      <a href="pdf.html">PDF</a>
+    </nav>
+    <span class="footer-free">مجاني · عربي · على جهازك</span>
+  </footer>
+</body>
+</html>

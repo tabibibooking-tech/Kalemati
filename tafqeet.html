@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>تحويل الأرقام إلى حروف عربية (تفقيط) — كلماتي</title>
+  <meta name="description" content="حوّل أي رقم إلى كلمات عربية بالجنيه المصري أو الريال السعودي، مع القروش والهللات وصيغة الشيك «فقط … لا غير». تعمل داخل متصفحك.">
+  <link rel="canonical" href="https://tabibibooking-tech.github.io/Kalemati/tafqeet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تحويل الأرقام إلى حروف عربية (تفقيط) — كلماتي">
+  <meta property="og:description" content="تفقيط فوري بالجنيه المصري والريال السعودي، مع صيغة الشيك وخيار الأرقام بدون عملة.">
+  <meta property="og:url" content="https://tabibibooking-tech.github.io/Kalemati/tafqeet.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23245b52'/%3E%3Cpath d='M20 44V20h6l12 15V20h6v24h-6L26 29v15z' fill='%23f7f5ef'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/tafqeet.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "إيه هو التفقيط؟", "acceptedAnswer": {"@type": "Answer", "text": "التفقيط هو كتابة المبلغ بالأرقام مرة وبالحروف مرة أخرى، ويُستخدم في الشيكات والفواتير والعقود حتى لا يمكن تعديل الرقم بسهولة."}},
+      {"@type": "Question", "name": "هل الأداة تدعم الكسور مثل القروش والهللات؟", "acceptedAnswer": {"@type": "Answer", "text": "نعم. أي كسر عشري بعد الجنيه يُقرأ قروشًا، وبعد الريال يُقرأ هللات، حتى منزلتين عشريتين."}},
+      {"@type": "Question", "name": "ما معنى صيغة «فقط … لا غير»؟", "acceptedAnswer": {"@type": "Answer", "text": "هي صيغة شائعة في الشيكات والمعاملات المالية، تُحيط المبلغ بكلمتي «فقط» في البداية و«لا غير» في النهاية لمنع أي إضافة بعد المبلغ. الخيار متاح لو محتاجها."}},
+      {"@type": "Question", "name": "هل الأرقام تُرسل إلى خادم؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. التحويل يتم داخل المتصفح بالكامل، ولا تُرسل الأرقام ولا الناتج إلى أي مكان."}}
+    ]
+  }
+  </script>
+</head>
+<body class="tool-page">
+  <a class="skip-link" href="#taf-input">انتقل إلى حقل الرقم</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="كلماتي — الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">كلماتي</span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#tools">الأدوات</a>
+      <a href="index.html#about">عن الموقع</a>
+      <a class="privacy-link" href="index.html#privacy"><span class="lock-icon" aria-hidden="true">⌑</span> خصوصيتك أولًا</a>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <nav class="crumbs" aria-label="مسار الصفحة">
+      <a href="index.html">كلماتي</a>
+      <span aria-hidden="true">‹</span>
+      <span>تفقيط الأرقام</span>
+    </nav>
+
+    <section class="tool-hero">
+      <p class="eyebrow">الأداة الرابعة</p>
+      <h1>تحويل الأرقام إلى حروف عربية (تفقيط)</h1>
+      <p>اكتب المبلغ بالأرقام، وهتلاقيه مكتوب بالحروف العربية على طول، بالجنيه المصري أو الريال السعودي، مع القروش والهللات. الخيار «صيغة الشيك» بيضيف «فقط» في الأول و«لا غير» في الآخر، زي ما بيتكتب في الشيكات والفواتير.</p>
+      <p class="hero-privacy"><span class="dot" aria-hidden="true"></span> التحويل بيحصل في متصفحك، والأرقام ما بتتبعتش لأي خادم.</p>
+    </section>
+
+    <div class="panel">
+      <div class="panel-head"><strong>المبلغ</strong><span>اكتب الرقم أو الصقه</span></div>
+      <div class="panel-body">
+        <label class="field-label" for="taf-input">المبلغ بالأرقام</label>
+        <input class="inp" id="taf-input" type="text" inputmode="decimal" dir="ltr" placeholder="1234.50" value="1234.50">
+
+        <div class="row2 mt12">
+          <div>
+            <label class="field-label" for="taf-currency">العملة</label>
+            <select class="sel" id="taf-currency">
+              <option value="EGP" selected>الجنيه المصري (قروش)</option>
+              <option value="SAR">الريال السعودي (هللات)</option>
+              <option value="NONE">بدون عملة (رقم فقط)</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label">صيغة الشيك</label>
+            <label class="check" style="min-height:44px"><input type="checkbox" id="taf-cheque"> ضيف «فقط … لا غير» حوالين المبلغ</label>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="taf-copy" type="button">نسخ المبلغ بالحروف</button>
+          <button class="btn" id="taf-clear" type="button">مسح</button>
+          <span class="spacer"></span>
+          <button class="btn small" id="taf-sample-1234-50" type="button" dir="ltr">1234.50</button>
+          <button class="btn small" id="taf-sample-23" type="button" dir="ltr">23</button>
+          <button class="btn small" id="taf-sample-500000" type="button" dir="ltr">500000</button>
+          <button class="btn small" id="taf-sample-1000000" type="button" dir="ltr">1000000</button>
+        </div>
+        <p class="status" id="taf-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><strong>المبلغ بالحروف</strong><span>جاهز للنسخ</span></div>
+      <div class="panel-body">
+        <div class="out-box" id="taf-output" aria-live="polite" style="font-size:17px"></div>
+        <p class="mini-note" id="taf-digits"></p>
+      </div>
+    </div>
+
+    <section class="prose" aria-labelledby="how-heading">
+      <h2 id="how-heading">إزاي تستخدم الأداة</h2>
+      <ol class="steps">
+        <li><span class="n">١</span><span>اكتب المبلغ في الحقل، بالعربي أو بالإنجليزي (١٢٣ أو 123). الأداة بتقبل الأرقام العربية-الهندية.</span></li>
+        <li><span class="n">٢</span><span>اختار العملة: جنيه مصري، ريال سعودي، أو بدون عملة لو عايز الرقم بالحروف بس.</span></li>
+        <li><span class="n">٣</span><span>لو المبلغ لشيك أو فاتورة، فعّل «صيغة الشيك»، وبعدها انسخ الناتج.</span></li>
+      </ol>
+
+      <h2>قواعد بنتبعها في الكتابة</h2>
+      <ul>
+        <li>الواحد والاثنان بياخدوا صيغة خاصة: «جنيه مصري واحد»، «جنيهان مصريان».</li>
+        <li>من ٣ إلى ١٠ بيتكتب الجمع: «خمسة جنيهات مصرية».</li>
+        <li>من ١١ إلى ٩٩ بيتكتب المفرد المنصوب: «خمسة وعشرون جنيهًا مصريًا».</li>
+        <li>المئات والآلاف بالمثل: «مئة ألف»، «ثلاثة آلاف»، «ألفان»، «مليونان».</li>
+        <li>الكسور: «وخمسون قرشًا» أو «وخمسون هللة».</li>
+      </ul>
+      <div class="notice"><div><strong>ملاحظة:</strong> الأداة بتقرأ المبلغ لحد ٩٩٩ مليار، وبتقرّب الكسر لمنزلتين عشريتين. لو المبلغ في عقد رسمي، راجع الصياغة النهائية قبل التوقيع.</div></div>
+    </section>
+
+    <section class="faq-block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">أسئلة متكررة</h2>
+      <div class="faq-list">
+        <details><summary>إيه هو التفقيط؟</summary><p>التفقيط هو كتابة المبلغ بالأرقام مرة وبالحروف مرة أخرى، ويُستخدم في الشيكات والفواتير والعقود حتى لا يمكن تعديل الرقم بسهولة.</p></details>
+        <details><summary>هل الأداة تدعم الكسور مثل القروش والهللات؟</summary><p>نعم. أي كسر عشري بعد الجنيه يُقرأ قروشًا، وبعد الريال يُقرأ هللات، حتى منزلتين عشريتين.</p></details>
+        <details><summary>ما معنى صيغة «فقط … لا غير»؟</summary><p>هي صيغة شائعة في الشيكات والمعاملات المالية، تُحيط المبلغ بكلمتي «فقط» في البداية و«لا غير» في النهاية لمنع أي إضافة بعد المبلغ. الخيار متاح لو محتاجها.</p></details>
+        <details><summary>هل الأرقام تُرسل إلى خادم؟</summary><p>لا. التحويل يتم داخل المتصفح بالكامل، ولا تُرسل الأرقام ولا الناتج إلى أي مكان.</p></details>
+      </div>
+    </section>
+
+    <nav class="more-tools" aria-label="باقي الأدوات">
+      <p>باقي الأدوات</p>
+      <ul>
+        <li><a href="word-counter.html">عدّاد الكلمات</a></li>
+        <li><a href="tashkeel.html">إزالة التشكيل</a></li>
+        <li><a href="clean-text.html">تنظيف نص الأدوات الذكية</a></li>
+        <li><a href="similarity.html">مقارنة نصين</a></li>
+        <li><a href="pdf.html">أدوات PDF</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">كلماتي</span></a>
+    <nav class="footer-nav" aria-label="أدوات الموقع">
+      <a href="word-counter.html">عدّاد الكلمات</a>
+      <a href="tashkeel.html">إزالة التشكيل</a>
+      <a href="clean-text.html">تنظيف النص</a>
+      <a href="tafqeet.html">تفقيط</a>
+      <a href="similarity.html">مقارنة نصين</a>
+      <a href="pdf.html">PDF</a>
+    </nav>
+    <span class="footer-free">مجاني · عربي · على جهازك</span>
+  </footer>
+</body>
+</html>

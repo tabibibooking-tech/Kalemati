@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>عدّاد الكلمات والحروف للنص العربي — كلماتي</title>
+  <meta name="description" content="احسب عدد كلمات وحروف نصك العربي مع المسافات وبدونها، وعدد الفقرات والجمل وزمن القراءة، في الوقت الحقيقي وداخل متصفحك بدون رفع النص.">
+  <link rel="canonical" href="https://tabibibooking-tech.github.io/Kalemati/word-counter.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="عدّاد الكلمات والحروف للنص العربي — كلماتي">
+  <meta property="og:description" content="الكلمات والحروف والفقرات وزمن القراءة، كلها تتحدث أثناء الكتابة. النص يبقى على جهازك.">
+  <meta property="og:url" content="https://tabibibooking-tech.github.io/Kalemati/word-counter.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23245b52'/%3E%3Cpath d='M20 44V20h6l12 15V20h6v24h-6L26 29v15z' fill='%23f7f5ef'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/counter.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "كيف يتم احتساب الكلمات في النص العربي؟", "acceptedAnswer": {"@type": "Answer", "text": "يُحسب كل مقطع متصل من الحروف أو الأرقام كلمة واحدة، وتُستبعد علامات الترقيم المنفردة. التشكيل لا يبدأ كلمة جديدة، والحروف الملتصقة مثل «و» في بداية الكلمة تبقى جزءًا منها."}},
+      {"@type": "Question", "name": "الفرق بين عدد الحروف مع المسافات وبدونها؟", "acceptedAnswer": {"@type": "Answer", "text": "العدد مع المسافات يحسب كل محرف في النص بما فيه المسافة والسطر الجديد، أما بدون مسافات فيستبعد المسافات وأسطر التنسيق ويحسب الحروف وعلامات الترقيم فقط."}},
+      {"@type": "Question", "name": "هل يتم رفع النص؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. كل الحساب يحدث داخل المتصفح على جهازك، ولا يُرسل النص إلى أي خادم ولا يُحفظ بعد إغلاق الصفحة."}},
+      {"@type": "Question", "name": "كيف يتم تقدير زمن القراءة؟", "acceptedAnswer": {"@type": "Answer", "text": "التقدير مبني على سرعة قراءة تقريبية ٢٠٠ كلمة في الدقيقة، ويظهر بالدقائق مع حد أدنى دقيقة واحدة لأي نص فيه كلمات."}}
+    ]
+  }
+  </script>
+</head>
+<body class="tool-page">
+  <a class="skip-link" href="#editor">انتقل إلى مساحة الكتابة</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="كلماتي — الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">كلماتي</span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#tools">الأدوات</a>
+      <a href="index.html#about">عن الموقع</a>
+      <a class="privacy-link" href="index.html#privacy"><span class="lock-icon" aria-hidden="true">⌑</span> خصوصيتك أولًا</a>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <nav class="crumbs" aria-label="مسار الصفحة">
+      <a href="index.html">كلماتي</a>
+      <span aria-hidden="true">‹</span>
+      <span>عدّاد الكلمات والحروف</span>
+    </nav>
+
+    <section class="tool-hero">
+      <p class="eyebrow">الأداة الأولى</p>
+      <h1>عدّاد الكلمات والحروف للنص العربي</h1>
+      <p>اكتب أو الصق نصك، واعرف في لحظتها عدد الكلمات والحروف مع المسافات وبدونها، وعدد الفقرات والجمل، وزمن القراءة التقديري. الإحصاءات تتحدّث أثناء الكتابة، من غير ما تضغط أي زر.</p>
+      <p class="hero-privacy"><span class="dot" aria-hidden="true"></span> كل الحساب بيحصل في متصفحك، والنص ما بيتروحش لأي خادم.</p>
+    </section>
+
+    <section class="workbench" id="editor" aria-labelledby="editor-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow section-eyebrow">ابدأ من هنا</p>
+          <h2 id="editor-heading">مساحة النص</h2>
+        </div>
+        <div class="local-badge"><span class="local-dot" aria-hidden="true"></span> المعالجة على جهازك</div>
+      </div>
+
+      <div class="editor-card">
+        <div class="editor-toolbar" aria-label="أدوات إدخال النص">
+          <span class="toolbar-hint">اكتب أو الصق نصك هنا</span>
+          <div class="toolbar-actions">
+            <button class="text-button" id="paste-button" type="button" title="لصق من الحافظة">لصق <span aria-hidden="true">↓</span></button>
+            <span class="toolbar-divider" aria-hidden="true"></span>
+            <button class="text-button" id="sample-button" type="button">جرّب مثالًا</button>
+          </div>
+        </div>
+        <label class="visually-hidden" for="text-input">اكتب أو الصق النص المراد تحليله</label>
+        <textarea id="text-input" dir="auto" spellcheck="true" placeholder="اكتب نصك هنا…&#10;&#10;ستظهر إحصاءاته فورًا، ويبقى النص على جهازك."></textarea>
+        <div class="editor-footer">
+          <span class="editor-tip"><span class="tip-icon" aria-hidden="true">⌘</span> إحصاءاتك تتحدث تلقائيًا أثناء الكتابة</span>
+          <span class="editor-count" id="editor-word-count">٠ كلمة</span>
+        </div>
+      </div>
+
+      <div class="stats-grid" aria-label="إحصاءات النص" aria-live="polite" aria-atomic="true">
+        <article class="stat-card stat-featured">
+          <div class="stat-top"><span class="stat-label">الكلمات</span><span class="stat-icon icon-words" aria-hidden="true">Aa</span></div>
+          <strong class="stat-value" id="word-count">٠</strong>
+          <span class="stat-caption">مقطع من حروف أو أرقام</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">الحروف</span><span class="stat-icon" aria-hidden="true">#</span></div>
+          <strong class="stat-value" id="char-count">٠</strong>
+          <span class="stat-caption">مع المسافات</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">بلا مسافات</span><span class="stat-icon" aria-hidden="true">↔</span></div>
+          <strong class="stat-value" id="char-no-space-count">٠</strong>
+          <span class="stat-caption">عدد المحارف من غير مسافات</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">الفقرات</span><span class="stat-icon" aria-hidden="true">¶</span></div>
+          <strong class="stat-value" id="paragraph-count">٠</strong>
+          <span class="stat-caption">مفصولة بسطر فارغ</span>
+        </article>
+        <article class="stat-card stat-reading">
+          <div class="stat-top"><span class="stat-label">وقت القراءة</span><span class="stat-icon" aria-hidden="true">◷</span></div>
+          <strong class="stat-value stat-time" id="reading-time">٠ دقيقة</strong>
+          <span class="stat-caption">تقدير على سرعة ٢٠٠ كلمة/دقيقة</span>
+        </article>
+      </div>
+
+      <div class="stats-grid three" style="margin-top:11px">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">الجمل</span><span class="stat-icon" aria-hidden="true">؟</span></div>
+          <strong class="stat-value" id="sentence-count" style="font-size:24px">٠</strong>
+          <span class="stat-caption">مفصولة بنقطة أو علامة استفهام</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">الأسطر</span><span class="stat-icon" aria-hidden="true">≡</span></div>
+          <strong class="stat-value" id="line-count" style="font-size:24px">٠</strong>
+          <span class="stat-caption">عدد أسطر النص</span>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">كلمات مختلفة</span><span class="stat-icon" aria-hidden="true">≠</span></div>
+          <strong class="stat-value" id="unique-count" style="font-size:24px">٠</strong>
+          <span class="stat-caption">بعد تجاهل التشكيل</span>
+        </article>
+      </div>
+
+      <div class="action-row" aria-label="إجراءات النص">
+        <div class="action-group">
+          <button class="action-button action-clean" id="format-button" type="button"><span aria-hidden="true">✳</span> تنظيف وتنسيق</button>
+          <button class="action-button" id="copy-button" type="button"><span aria-hidden="true">▢</span> نسخ النص</button>
+          <button class="action-button" id="download-button" type="button"><span aria-hidden="true">↓</span> تنزيل TXT</button>
+        </div>
+        <button class="clear-button" id="clear-button" type="button"><span aria-hidden="true">×</span> مسح النص</button>
+      </div>
+      <p class="status-message" id="status-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="prose" aria-labelledby="how-heading">
+      <h2 id="how-heading">إزاي تستخدم العدّاد</h2>
+      <ol class="steps">
+        <li><span class="n">١</span><span>الصق نصك في المساحة فوق، أو اكتبه مباشرة. الزرار «لصق» بيجيب النص من الحافظة لو المتصفح سمح.</span></li>
+        <li><span class="n">٢</span><span>شوف الإحصاءات بتتحدّث لوحدها: الكلمات، الحروف مع المسافات وبدونها، الفقرات، وزمن القراءة.</span></li>
+        <li><span class="n">٣</span><span>اضغط «تنظيف وتنسيق» لو النص فيه مسافات زيادة أو أسطر فاضية كتير، وبعدها انسخ النص أو نزّله كملف TXT.</span></li>
+      </ol>
+
+      <h2>إزاي بنحسب؟</h2>
+      <p>الكلمة عندنا هي أي مقطع متصل من الحروف أو الأرقام. يعني «الكتابة» كلمة واحدة، و«٢٠٢٦» كلمة واحدة، وعلامة الترقيم لوحدها مش كلمة. التشكيل بيتحسب جوه الكلمة ومش بيقسّمها.</p>
+      <p>عدد الحروف مع المسافات بيحسب كل محرف في النص، وبدون مسافات بيشيل المسافات وأسطر التنسيق. الفقرة بتتحسب لما يكون فيه سطر فاضي بين كتلتين نص، وزمن القراءة تقدير على سرعة ٢٠٠ كلمة في الدقيقة.</p>
+      <p>العدّاد مش بيعتمد على أي خادم: كل الحسابات بتتم في ذاكرة المتصفح، ولو قفلت الصفحة النص بيروح معاها.</p>
+    </section>
+
+    <section class="faq-block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">أسئلة متكررة</h2>
+      <div class="faq-list">
+        <details><summary>كيف يتم احتساب الكلمات في النص العربي؟</summary><p>يُحسب كل مقطع متصل من الحروف أو الأرقام كلمة واحدة، وتُستبعد علامات الترقيم المنفردة. التشكيل لا يبدأ كلمة جديدة، والحروف الملتصقة مثل «و» في بداية الكلمة تبقى جزءًا منها.</p></details>
+        <details><summary>إيه الفرق بين عدد الحروف مع المسافات وبدونها؟</summary><p>العدد مع المسافات يحسب كل محرف في النص بما فيه المسافة والسطر الجديد، أما بدون مسافات فيستبعد المسافات وأسطر التنسيق ويحسب الحروف وعلامات الترقيم فقط.</p></details>
+        <details><summary>هل يتم رفع النص؟</summary><p>لا. كل الحساب يحدث داخل المتصفح على جهازك، ولا يُرسل النص إلى أي خادم ولا يُحفظ بعد إغلاق الصفحة.</p></details>
+        <details><summary>كيف يتم تقدير زمن القراءة؟</summary><p>التقدير مبني على سرعة قراءة تقريبية ٢٠٠ كلمة في الدقيقة، ويظهر بالدقائق مع حد أدنى دقيقة واحدة لأي نص فيه كلمات.</p></details>
+      </div>
+    </section>
+
+    <nav class="more-tools" aria-label="باقي الأدوات">
+      <p>باقي الأدوات</p>
+      <ul>
+        <li><a href="tashkeel.html">إزالة التشكيل</a></li>
+        <li><a href="clean-text.html">تنظيف نص الأدوات الذكية</a></li>
+        <li><a href="tafqeet.html">تفقيط الأرقام</a></li>
+        <li><a href="similarity.html">مقارنة نصين</a></li>
+        <li><a href="pdf.html">أدوات PDF</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">كلماتي</span></a>
+    <nav class="footer-nav" aria-label="أدوات الموقع">
+      <a href="word-counter.html">عدّاد الكلمات</a>
+      <a href="tashkeel.html">إزالة التشكيل</a>
+      <a href="clean-text.html">تنظيف النص</a>
+      <a href="tafqeet.html">تفقيط</a>
+      <a href="similarity.html">مقارنة نصين</a>
+      <a href="pdf.html">PDF</a>
+    </nav>
+    <span class="footer-free">مجاني · عربي · على جهازك</span>
+  </footer>
+</body>
+</html>

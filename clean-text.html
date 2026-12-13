@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>تنظيف النص من الأدوات الذكية — كلماتي</title>
+  <meta name="description" content="نظّف النص اللي نسخته من أدوات الذكاء الاصطناعي: أحرف خفية، علامات ماركداون، شرطات ونقاط زايدة، مسافات وأسطر فاضية. كله في متصفحك بدون رفع النص.">
+  <link rel="canonical" href="https://tabibibooking-tech.github.io/Kalemati/clean-text.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="تنظيف النص من الأدوات الذكية — كلماتي">
+  <meta property="og:description" content="شيل الأحرف الخفية وعلامات الماركداون والشرطات والأسطر الفاضية من نص جاي من شات أو أداة ذكاء اصطناعي.">
+  <meta property="og:url" content="https://tabibibooking-tech.github.io/Kalemati/clean-text.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23245b52'/%3E%3Cpath d='M20 44V20h6l12 15V20h6v24h-6L26 29v15z' fill='%23f7f5ef'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/tools.css">
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/clean.js" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "إيه هي الأحرف الخفية؟", "acceptedAnswer": {"@type": "Answer", "text": "هي محارف لا تظهر على الشاشة لكنها موجودة في النص، مثل محارف عرض الاتجاه ومحارف عدم الوصل ومسافة بعرض صفر. تظهر كثيرًا عند النسخ من صفحات الويب أو من ردود الأدوات الذكية، وتسبب مشاكل في البحث والترتيب."}},
+      {"@type": "Question", "name": "هل الأداة تغيّر كلمات النص؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. الأداة لا تعيد صياغة ولا تترجم ولا تحذف كلمات. هي فقط تشيل رموز التنسيق والمسافات الزائدة، ويمكنك إطفاء أي نوع من التنظيف قبل التنفيذ."}},
+      {"@type": "Question", "name": "هل النص يُرفع إلى خادم؟", "acceptedAnswer": {"@type": "Answer", "text": "لا. كل التنظيف يحدث داخل المتصفح، ولا يُرسل النص إلى أي خادم ولا يُحفظ."}}
+    ]
+  }
+  </script>
+</head>
+<body class="tool-page">
+  <a class="skip-link" href="#clean-input">انتقل إلى مساحة النص</a>
+
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="كلماتي — الرئيسية">
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">كلماتي</span>
+    </a>
+    <nav class="main-nav" aria-label="التنقل الرئيسي">
+      <a href="index.html#tools">الأدوات</a>
+      <a href="index.html#about">عن الموقع</a>
+      <a class="privacy-link" href="index.html#privacy"><span class="lock-icon" aria-hidden="true">⌑</span> خصوصيتك أولًا</a>
+    </nav>
+  </header>
+
+  <main class="tool-main">
+    <nav class="crumbs" aria-label="مسار الصفحة">
+      <a href="index.html">كلماتي</a>
+      <span aria-hidden="true">‹</span>
+      <span>تنظيف نص الأدوات الذكية</span>
+    </nav>
+
+    <section class="tool-hero">
+      <p class="eyebrow">الأداة الثالثة</p>
+      <h1>تنظيف النص اللي نسخته من أداة ذكاء اصطناعي</h1>
+      <p>لما تنسخ نص من شات أو محرر ماركداون، بيوصل معاه حاجات مش بتتشاف: محارف بعرض صفر، وعلامات تنسيق زي النجوم والمربعات، وشرطات في أول السطور، وأسطر فاضية كتير. الصق النص هنا، واختار اللي عايز تشيله، وهتاخد نص نضيف جاهز للنشر.</p>
+      <p class="hero-privacy"><span class="dot" aria-hidden="true"></span> التنظيف بيحصل في متصفحك، ومفيش نص بيتبعت لأي مكان.</p>
+    </section>
+
+    <div class="panel">
+      <div class="panel-head">
+        <strong>النص الأصلي</strong>
+        <div class="toolbar-actions">
+          <button class="text-button" id="clean-sample" type="button">جرّب مثالًا</button>
+          <span class="toolbar-divider" aria-hidden="true"></span>
+          <button class="text-button" id="clean-clear" type="button">مسح</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <label class="field-label" for="clean-input">الصق النص هنا</label>
+        <textarea class="ta" id="clean-input" dir="auto" placeholder="الصق النص اللي جاي من أداة ذكية…"></textarea>
+
+        <div class="opt-row mt12">
+          <label class="check"><input type="checkbox" id="opt-invisible" checked> الأحرف الخفية ومحارف التحكم</label>
+          <label class="check"><input type="checkbox" id="opt-markdown" checked> علامات الماركداون (** # ` &gt; [نص](رابط))</label>
+          <label class="check"><input type="checkbox" id="opt-bullets" checked> النقاط والشرطات وأرقام القوائم في أول السطر</label>
+          <label class="check"><input type="checkbox" id="opt-spaces" checked> المسافات الزائدة والتاب والمسافة قبل الترقيم</label>
+          <label class="check"><input type="checkbox" id="opt-blank" checked> الأسطر الفارغة المتكررة</label>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn primary" id="clean-run" type="button">نظّف النص</button>
+          <button class="btn" id="clean-copy" type="button">نسخ الناتج</button>
+          <button class="btn" id="clean-download" type="button">تنزيل TXT</button>
+          <button class="btn" id="clean-swap" type="button">رجّع الناتج للمساحة</button>
+        </div>
+        <p class="status" id="clean-status" role="status" aria-live="polite"></p>
+      </div>
+      <div class="panel-foot"><span>الناتج يتحدّث تلقائيًا مع كل تعديل</span><span>مفيش رفع للنص</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><strong>النص بعد التنظيف</strong><span>جاهز للنسخ</span></div>
+      <div class="panel-body">
+        <div class="out-box" id="clean-output" aria-live="polite"></div>
+        <div id="clean-report" class="mt12"></div>
+      </div>
+    </div>
+
+    <section class="prose" aria-labelledby="how-heading">
+      <h2 id="how-heading">إزاي تستخدم الأداة</h2>
+      <ol class="steps">
+        <li><span class="n">١</span><span>الصق النص اللي نسخته من الأداة الذكية في المساحة.</span></li>
+        <li><span class="n">٢</span><span>راجع الخيارات: كل نوع تنظيف له مفتاح لوحده، وكل تغيير بيظهر في التقرير بعدد المرات.</span></li>
+        <li><span class="n">٣</span><span>انسخ الناتج أو نزّله كملف TXT. لو مش عاجبك، ارجع للمساحة الأصلية، فهي ما اتغيّرتش.</span></li>
+      </ol>
+
+      <h2>إيه اللي بيتشال بالظبط؟</h2>
+      <ul>
+        <li><strong>أحرف خفية:</strong> محارف بعرض صفر، ومحارف عرض الاتجاه (اللي بتظهر كأنها مقلوبة)، وبادئة الملف، والشرطة اللينة.</li>
+        <li><strong>علامات ماركداون:</strong> النجوم والشرطات السفلية للتغميق والميل، والعلامات الخلفية للكود، والهاشتاق في أول السطر، وعلامات الاقتباس، وأقواس الروابط، وخطوط الفصل.</li>
+        <li><strong>رموز القوائم:</strong> النقطة والشرطة والمربع في أول السطر، وأرقام القوائم زي «١.» أو «1)».</li>
+        <li><strong>مسافات:</strong> المسافة غير القابلة للكسر، والتاب، والمسافات المتكررة، والمسافة قبل الفاصلة والنقطة.</li>
+        <li><strong>أسطر فاضية:</strong> أكتر من سطر فاضي ورا بعض بيتحوّل لسطر فاضي واحد.</li>
+      </ul>
+      <div class="notice"><div><strong>خلي بالك:</strong> لو النص فيه كود برمجي، اقفل خيار الماركداون وخيار رموز القوائم، عشان ما يتغيّرش معنى الكود.</div></div>
+    </section>
+
+    <section class="faq-block" aria-labelledby="faq-heading">
+      <h2 id="faq-heading">أسئلة متكررة</h2>
+      <div class="faq-list">
+        <details><summary>إيه هي الأحرف الخفية؟</summary><p>هي محارف لا تظهر على الشاشة لكنها موجودة في النص، مثل محارف عرض الاتجاه ومحارف عدم الوصل ومسافة بعرض صفر. تظهر كثيرًا عند النسخ من صفحات الويب أو من ردود الأدوات الذكية، وتسبب مشاكل في البحث والترتيب.</p></details>
+        <details><summary>هل الأداة تغيّر كلمات النص؟</summary><p>لا. الأداة لا تعيد صياغة ولا تترجم ولا تحذف كلمات. هي فقط تشيل رموز التنسيق والمسافات الزائدة، ويمكنك إطفاء أي نوع من التنظيف قبل التنفيذ.</p></details>
+        <details><summary>هل النص يُرفع إلى خادم؟</summary><p>لا. كل التنظيف يحدث داخل المتصفح، ولا يُرسل النص إلى أي خادم ولا يُحفظ.</p></details>
+      </div>
+    </section>
+
+    <nav class="more-tools" aria-label="باقي الأدوات">
+      <p>باقي الأدوات</p>
+      <ul>
+        <li><a href="word-counter.html">عدّاد الكلمات</a></li>
+        <li><a href="tashkeel.html">إزالة التشكيل</a></li>
+        <li><a href="tafqeet.html">تفقيط الأرقام</a></li>
+        <li><a href="similarity.html">مقارنة نصين</a></li>
+        <li><a href="pdf.html">أدوات PDF</a></li>
+      </ul>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-name">كلماتي</span></a>
+    <nav class="footer-nav" aria-label="أدوات الموقع">
+      <a href="word-counter.html">عدّاد الكلمات</a>
+      <a href="tashkeel.html">إزالة التشكيل</a>
+      <a href="clean-text.html">تنظيف النص</a>
+      <a href="tafqeet.html">تفقيط</a>
+      <a href="similarity.html">مقارنة نصين</a>
+      <a href="pdf.html">PDF</a>
+    </nav>
+    <span class="footer-free">مجاني · عربي · على جهازك</span>
+  </footer>
+</body>
+</html>
