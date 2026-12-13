@@ -1,5 +1,5 @@
 /* DocuSmart service worker — offline shell. */
-var CACHE = 'docusmart-v1';
+var CACHE = 'docusmart-v2';
 var ASSETS = [
   './',
   'index.html',

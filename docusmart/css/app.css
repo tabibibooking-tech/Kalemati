@@ -108,6 +108,7 @@ body{
   background:#000;z-index:6;
 }
 .loupe canvas{width:100%;height:100%;display:block}
+.loupe[hidden]{display:none}
 
 /* ---------- filter ---------- */
 .filter-stage{position:relative;flex:1;overflow:hidden;background:#000;display:grid;place-items:center}
@@ -116,6 +117,7 @@ body{
   position:absolute;inset:0;display:grid;place-items:center;gap:10px;
   background:rgba(15,17,21,.7);font-size:14px;color:var(--text);
 }
+.busy[hidden]{display:none}
 .spinner{
   width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.2);
   border-top-color:var(--accent);animation:spin .8s linear infinite;display:inline-block;
@@ -204,7 +206,7 @@ body{
 
 /* ---------- toast ---------- */
 .toast{
-  position:fixed;bottom:calc(96px + var(--safe-b));left:50%;transform:translateX(-50%);
+  position:fixed;bottom:calc(140px + var(--safe-b));left:50%;transform:translateX(-50%);
   background:var(--panel-2);border:1px solid var(--line);color:var(--text);
   padding:11px 18px;border-radius:99px;font-size:13px;z-index:99;max-width:88vw;
   text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.5);
