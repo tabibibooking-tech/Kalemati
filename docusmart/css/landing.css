@@ -21,7 +21,12 @@ header.site .wrap{display:flex;align-items:center;gap:10px;height:58px}
   background:linear-gradient(135deg,var(--accent),var(--accent-2));
   color:#08130e;font-weight:800;font-size:12px;
 }
-header.site nav{margin-inline-start:auto;display:flex;gap:16px;font-size:14px}
+header.site nav{margin-inline-start:auto;display:flex;gap:14px;font-size:13.5px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+header.site nav::-webkit-scrollbar{display:none}
+@media(max-width:560px){
+  header.site nav a:nth-child(n+3){display:none}
+  h1{font-size:26px}
+}
 header.site nav a{color:var(--muted);text-decoration:none}
 header.site nav a:hover{color:var(--accent)}
 h1{font-size:30px;line-height:1.4;margin:36px 0 10px;letter-spacing:-.2px}
