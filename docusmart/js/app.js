@@ -103,22 +103,39 @@
     ctx.clearRect(0, 0, overlay.width, overlay.height);
   }
 
+  // The <video> is object-fit: cover, so only part of the sensor frame is
+  // visible. Everything (overlay, detection, capture) must use that same
+  // visible rectangle, otherwise what the user frames is not what gets shot.
+  function previewSourceRect() {
+    var vw = video.videoWidth, vh = video.videoHeight;
+    var rect = video.getBoundingClientRect();
+    if (!vw || !vh || !rect.width || !rect.height) return null;
+    var scale = Math.max(rect.width / vw, rect.height / vh);
+    var sw = Math.min(vw, rect.width / scale);
+    var sh = Math.min(vh, rect.height / scale);
+    return { sx: (vw - sw) / 2, sy: (vh - sh) / 2, sw: sw, sh: sh };
+  }
+
   function tick() {
     if (!state.stream || !video.videoWidth) return;
     if (document.getElementById('screen-camera').classList.contains('active') === false) return;
 
-    var vw = video.videoWidth, vh = video.videoHeight;
-    var dw = 360, dh = Math.round(vh * dw / vw);
+    var vis = previewSourceRect();
+    if (!vis) return;
+
+    var dw = 360, dh = Math.round(vis.sh * dw / vis.sw);
     var c = document.createElement('canvas');
     c.width = dw; c.height = dh;
-    c.getContext('2d').drawImage(video, 0, 0, dw, dh);
+    c.getContext('2d').drawImage(video, vis.sx, vis.sy, vis.sw, vis.sh, 0, 0, dw, dh);
 
     var res = null;
     try { res = Detect.detect(c); } catch (e) { res = null; }
     if (!res) return;
 
-    var k = vw / dw;
-    var quad = res.quad.map(function (p) { return { x: p.x * k, y: p.y * k }; });
+    var k = vis.sw / dw;
+    var quad = res.quad.map(function (p) {
+      return { x: vis.sx + p.x * k, y: vis.sy + p.y * k };
+    });
     state.lastDetect = { quad: quad, confidence: res.confidence, detected: res.detected };
     drawOverlay(quad, res.detected ? res.confidence : 0);
 
@@ -172,14 +189,18 @@
 
   // ---------------- capture ----------------
   function grabFrame() {
-    var vw = video.videoWidth, vh = video.videoHeight;
+    var vis = previewSourceRect();
+    if (!vis) {
+      var vw0 = video.videoWidth, vh0 = video.videoHeight;
+      vis = { sx: 0, sy: 0, sw: vw0, sh: vh0 };
+    }
     var maxEdge = 4096;
-    var s = Math.min(1, maxEdge / Math.max(vw, vh));
+    var s = Math.min(1, maxEdge / Math.max(vis.sw, vis.sh));
     var c = document.createElement('canvas');
-    c.width = Math.round(vw * s);
-    c.height = Math.round(vh * s);
+    c.width = Math.max(1, Math.round(vis.sw * s));
+    c.height = Math.max(1, Math.round(vis.sh * s));
     var ctx = c.getContext('2d');
-    ctx.drawImage(video, 0, 0, c.width, c.height);
+    ctx.drawImage(video, vis.sx, vis.sy, vis.sw, vis.sh, 0, 0, c.width, c.height);
     return c;
   }
 
@@ -191,9 +212,12 @@
 
     var frame = grabFrame();
     var quad = null;
-    if (state.lastDetect) {
-      var k = frame.width / video.videoWidth;
-      quad = state.lastDetect.quad.map(function (p) { return { x: p.x * k, y: p.y * k }; });
+    var vis = previewSourceRect();
+    if (state.lastDetect && vis) {
+      var k = frame.width / vis.sw;
+      quad = state.lastDetect.quad.map(function (p) {
+        return { x: (p.x - vis.sx) * k, y: (p.y - vis.sy) * k };
+      });
     }
     openCrop(frame, quad);
   }
@@ -221,7 +245,9 @@
   function layoutCrop() {
     if (!state.source) return;
     var stage = $('#crop-stage');
-    var availW = stage.clientWidth, availH = stage.clientHeight;
+    var pad = 14; // keep corner handles clear of the stage edges
+    var availW = Math.max(40, stage.clientWidth - pad * 2);
+    var availH = Math.max(40, stage.clientHeight - pad * 2);
     var sw = state.source.width, sh = state.source.height;
     var s = Math.min(availW / sw, availH / sh);
     var dw = Math.floor(sw * s), dh = Math.floor(sh * s);
@@ -456,6 +482,12 @@
     $('#btn-rotate-crop').addEventListener('click', function () {
       rotateSource();
     });
+    var flipBtn = $('#btn-flip-crop');
+    if (flipBtn) {
+      flipBtn.addEventListener('click', function () {
+        rotateSource(180);
+      });
+    }
 
     // filter screen
     $('#btn-filter-back').addEventListener('click', function () {
@@ -472,39 +504,38 @@
     });
   }
 
-  function rotateSource() {
+  function rotateSource(deg) {
+    deg = deg || 90;
+    var rad = deg * Math.PI / 180;
+    var swap = (deg % 180) !== 0;
     var c = document.createElement('canvas');
-    c.width = state.source.height;
-    c.height = state.source.width;
+    c.width = swap ? state.source.height : state.source.width;
+    c.height = swap ? state.source.width : state.source.height;
     var ctx = c.getContext('2d');
     ctx.translate(c.width / 2, c.height / 2);
-    ctx.rotate(Math.PI / 2);
+    ctx.rotate(rad);
     ctx.drawImage(state.source, -state.source.width / 2, -state.source.height / 2);
     state.source = c;
     var w = c.width, h = c.height;
     state.quad = [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: w, y: h }, { x: 0, y: h }];
+    if (deg % 360 === 0 || deg === 180) {
+      // rotation keeps the page aligned; re-detect so the frame follows the text
+      var d = Detect.detect(state.source);
+      if (d.detected) state.quad = d.quad;
+    }
     layoutCrop();
   }
 
   function loadImageFile(file) {
-    var url = URL.createObjectURL(file);
-    var img = new Image();
-    img.onload = function () {
-      var maxEdge = 4096;
-      var s = Math.min(1, maxEdge / Math.max(img.width, img.height));
-      var c = document.createElement('canvas');
-      c.width = Math.round(img.width * s);
-      c.height = Math.round(img.height * s);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url);
-      stopCamera();
-      openCrop(c, null);
-    };
-    img.onerror = function () {
-      URL.revokeObjectURL(url);
+    stopCamera();
+    var loader = (window.ImageIO && window.ImageIO.loadFile)
+      ? window.ImageIO.loadFile(file, 4096)
+      : Promise.reject(new Error('no image loader'));
+    loader.then(function (canvas) {
+      openCrop(canvas, null);
+    }).catch(function () {
       toast('مش قادر أفتح الصورة دي');
-    };
-    img.src = url;
+    });
   }
   window.DS.loadImageFile = loadImageFile;
 

@@ -98,7 +98,7 @@ body{
 /* ---------- crop ---------- */
 .crop-stage{
   position:relative;flex:1;overflow:hidden;background:#000;
-  display:grid;place-items:center;touch-action:none;
+  display:grid;place-items:center;touch-action:none;padding:14px;
 }
 #crop-canvas{max-width:100%;max-height:100%;display:block;touch-action:none}
 .loupe{
