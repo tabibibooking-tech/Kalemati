@@ -74,7 +74,7 @@
       var m = T('tNoCam');
       if (err && err.name === 'NotAllowedError') m = T('tCamDenied');
       else if (err && err.name === 'NotFoundError') m = T('tCamNone');
-      toast(m + ' — ' + T('tNoCam'), 4000);
+      toast(m, 4000);
       return false;
     });
   }
