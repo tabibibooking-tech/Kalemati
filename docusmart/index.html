@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0f1115">
+<meta name="description" content="DocuSmart — ماسح مستندات يعمل في المتصفح: كشف حدود الورقة، تصحيح المنظور، تحسين الصورة، وتصدير PDF. بدون تثبيت وبدون رسوم.">
+<title>DocuSmart — ماسح المستندات</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<!-- ============ CAMERA ============ -->
+<section class="screen active" id="screen-camera">
+  <header class="topbar">
+    <a class="brand" href="../" aria-label="كلماتي">
+      <span class="brand-mark">DS</span>
+      <span class="brand-name">DocuSmart</span>
+    </a>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="btn-torch" title="الفلاش" aria-label="الفلاش">⚡</button>
+      <button class="icon-btn" id="btn-switch" title="تبديل الكاميرا" aria-label="تبديل الكاميرا">⟳</button>
+      <button class="icon-btn" id="btn-close-camera" title="رجوع" aria-label="رجوع">✕</button>
+    </div>
+  </header>
+
+  <div class="stage" id="stage">
+    <video id="video" playsinline muted autoplay></video>
+    <canvas id="overlay"></canvas>
+    <div class="hint" id="hint">وجّه الكاميرا ناحية الورقة</div>
+    <div class="flash" id="flash"></div>
+  </div>
+
+  <div class="controls">
+    <button class="side-btn" id="btn-gallery">
+      <span class="side-ico">🖼</span>
+      <span>من المعرض</span>
+    </button>
+
+    <button class="shutter" id="btn-shutter" aria-label="التقاط">
+      <span class="shutter-ring"></span>
+    </button>
+
+    <button class="side-btn" id="btn-auto" data-on="1">
+      <span class="side-ico">🎯</span>
+      <span>كشف تلقائي</span>
+    </button>
+  </div>
+
+  <button class="pages-pill" id="btn-pages">
+    <span id="pages-count">0</span> صفحة محفوظة
+  </button>
+
+  <input type="file" id="file-input" accept="image/*" multiple hidden>
+</section>
+
+<!-- ============ CROP ============ -->
+<section class="screen" id="screen-crop">
+  <header class="topbar">
+    <button class="icon-btn" id="btn-crop-back" aria-label="إلغاء">✕</button>
+    <h1 class="title">تعديل الحدود</h1>
+    <button class="text-btn" id="btn-crop-done">تم</button>
+  </header>
+  <div class="crop-stage" id="crop-stage">
+    <canvas id="crop-canvas"></canvas>
+    <div class="loupe" id="loupe" hidden><canvas id="loupe-canvas" width="220" height="220"></canvas></div>
+  </div>
+  <div class="bottom-bar">
+    <button class="ghost-btn" id="btn-redetect">كشف تلقائي</button>
+    <button class="ghost-btn" id="btn-fullframe">كل الصورة</button>
+    <button class="ghost-btn" id="btn-rotate-crop">تدوير</button>
+  </div>
+</section>
+
+<!-- ============ FILTER ============ -->
+<section class="screen" id="screen-filter">
+  <header class="topbar">
+    <button class="icon-btn" id="btn-filter-back" aria-label="رجوع">↩</button>
+    <h1 class="title">تحسين الصورة</h1>
+    <button class="text-btn" id="btn-filter-save">حفظ الصفحة</button>
+  </header>
+  <div class="filter-stage">
+    <canvas id="filter-canvas"></canvas>
+    <div class="busy" id="filter-busy" hidden><span class="spinner"></span> جاري المعالجة…</div>
+  </div>
+  <div class="chips" id="filter-chips">
+    <button class="chip" data-mode="original">أصلي</button>
+    <button class="chip active" data-mode="color">ملوّن</button>
+    <button class="chip" data-mode="gray">رمادي</button>
+    <button class="chip" data-mode="bw">أبيض وأسود</button>
+  </div>
+  <div class="bottom-bar">
+    <button class="ghost-btn" id="btn-rotate-filter">تدوير 90°</button>
+    <button class="ghost-btn" id="btn-crop-again">تعديل الحدود</button>
+  </div>
+</section>
+
+<!-- ============ PAGES ============ -->
+<section class="screen" id="screen-pages">
+  <header class="topbar">
+    <a class="brand" href="../">
+      <span class="brand-mark">DS</span>
+      <span class="brand-name">DocuSmart</span>
+    </a>
+    <h1 class="title" id="pages-title">الصفحات</h1>
+    <button class="icon-btn" id="btn-pages-menu" aria-label="مسح الكل">🗑</button>
+  </header>
+
+  <div class="pages-wrap">
+    <div class="empty" id="pages-empty">
+      <div class="empty-ico">📄</div>
+      <p>مفيش صفحات لسه</p>
+      <p class="muted">اضغط + وصوّر أول ورقة</p>
+    </div>
+    <div class="page-grid" id="page-grid"></div>
+  </div>
+
+  <div class="export-bar">
+    <button class="primary-btn" id="btn-pdf" disabled>إنشاء PDF</button>
+    <button class="ghost-btn" id="btn-save-images" disabled>حفظ صور</button>
+    <button class="ghost-btn" id="btn-kalemati" disabled>أدوات PDF في كلماتي</button>
+  </div>
+
+  <button class="fab" id="btn-add" aria-label="إضافة صفحة">+</button>
+</section>
+
+<!-- ============ PDF OPTIONS MODAL ============ -->
+<div class="modal" id="modal-pdf" hidden>
+  <div class="modal-card">
+    <h2>إعدادات الـPDF</h2>
+    <label class="field">
+      <span>مقاس الصفحة</span>
+      <select id="pdf-size">
+        <option value="a4">A4</option>
+        <option value="letter">Letter</option>
+        <option value="fit">بمقاس الصورة</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>الجودة</span>
+      <select id="pdf-quality">
+        <option value="0.92">عالية (ملف أكبر)</option>
+        <option value="0.82" selected>متوسطة (موصى بها)</option>
+        <option value="0.7">صغيرة (واتساب)</option>
+      </select>
+    </label>
+    <div class="modal-actions">
+      <button class="ghost-btn" id="btn-pdf-cancel">إلغاء</button>
+      <button class="primary-btn" id="btn-pdf-go">إنشاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ TOAST ============ -->
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/warp.js"></script>
+<script src="js/detect.js"></script>
+<script src="js/enhance.js"></script>
+<script src="js/pdf.js"></script>
+<script src="js/app.js"></script>
+<script src="js/flows.js"></script>
+</body>
+</html>
