@@ -133,8 +133,11 @@ body{
 
 /* ---------- bottom bars ---------- */
 .bottom-bar{
-  display:flex;gap:10px;padding:0 14px calc(16px + var(--safe-b));
+  display:flex;gap:8px;padding:0 14px calc(16px + var(--safe-b));
+  overflow-x:auto;scrollbar-width:none;
 }
+.bottom-bar::-webkit-scrollbar{display:none}
+.bottom-bar .ghost-btn{font-size:13px;padding:11px 8px}
 .ghost-btn{
   flex:1;padding:12px;border-radius:var(--radius);border:1px solid var(--line);
   background:var(--panel);color:var(--text);font-size:14px;font-family:inherit;cursor:pointer;
