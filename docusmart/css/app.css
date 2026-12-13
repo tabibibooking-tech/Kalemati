@@ -223,3 +223,34 @@ body{
   border-bottom:1px dashed var(--line);padding-bottom:2px;
 }
 .guides a:hover{color:var(--accent)}
+
+/* ---------- v9: language switch, review screen, save bar ---------- */
+.lang-btn{
+  min-width:38px;height:38px;padding:0 8px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel);color:var(--text);font-size:14px;font-weight:800;
+  cursor:pointer;font-family:inherit;
+}
+.count-btn{
+  min-width:38px;height:38px;padding:0 10px;border-radius:11px;border:1px solid var(--line);
+  background:var(--panel);color:var(--accent);font-size:14px;font-weight:800;
+  cursor:pointer;font-family:inherit;
+}
+.review-stage{
+  position:relative;flex:1;overflow:hidden;background:#000;
+  display:grid;place-items:center;padding:10px;
+}
+#review-canvas{max-width:100%;max-height:100%;display:block}
+.save-bar{
+  display:flex;flex-direction:column;gap:6px;
+  padding:2px 14px calc(14px + var(--safe-b));
+}
+.primary-btn.big{
+  width:100%;padding:17px;font-size:17px;border-radius:16px;letter-spacing:.2px;
+}
+.sub-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+.link-btn{
+  background:none;border:none;color:var(--muted);font-size:13.5px;font-family:inherit;
+  padding:7px 4px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+}
+.link-btn:active{color:var(--accent)}
+.dot{color:var(--line);font-size:13px}

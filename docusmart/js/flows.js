@@ -1,16 +1,20 @@
-/* flows.js — filter preview, page store, export (PDF / images / Kalemati handoff). */
+/* flows.js — review screen (one primary action), page store, export. */
 (function () {
   'use strict';
 
   var $ = function (s) { return document.querySelector(s); };
   var state = window.DS.state;
-  var toast = window.DS.toast;
+  function t(k) { return window.I18N ? window.I18N.t(k) : k; }
+  function toast(m, ms) { window.DS.toast(m, ms); }
 
   var KALEMATI_PDF_URL = 'https://tabibibooking-tech.github.io/Kalemati/pdf.html';
-  var edit = null;      // {base, rot, mode}
+  var edit = null;            // {base, rot, mode}
   var previewTimer = null;
+  var pdfSize = 'a4';
+  var pdfQuality = 0.82;
+  var pendingPage = null;     // committed page waiting to be exported
 
-  // ================= filter screen =================
+  // ================= helpers =================
   function cloneCanvas(src) {
     var c = document.createElement('canvas');
     c.width = src.width; c.height = src.height;
@@ -40,24 +44,34 @@
     return c;
   }
 
-  function openFilter(warped) {
+  // ================= review screen =================
+  function openReview(warped) {
     edit = { base: warped, rot: 0, mode: 'color' };
-    document.querySelectorAll('#filter-chips .chip').forEach(function (c) {
-      c.classList.toggle('active', c.dataset.mode === 'color');
-    });
-    window.DS.show('screen-filter');
+    pendingPage = null;
+    var chips = document.querySelectorAll('#review-chips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].classList.toggle('active', chips[i].dataset.mode === 'color');
+    }
+    window.DS.show('screen-review');
+    updateReviewCount();
     buildPreview();
   }
 
+  function updateReviewCount() {
+    var el = $('#review-count');
+    if (el) el.textContent = state.pages.length;
+  }
+
   function buildPreview() {
-    var busy = $('#filter-busy');
+    if (!edit) return;
+    var busy = $('#review-busy');
     busy.hidden = false;
     clearTimeout(previewTimer);
     previewTimer = setTimeout(function () {
       var rotated = rotateCanvas(edit.base, edit.rot);
       var small = downscale(rotated, 1100);
       if (edit.mode !== 'original') Enhance.apply(small, edit.mode);
-      var out = $('#filter-canvas');
+      var out = $('#review-canvas');
       out.width = small.width;
       out.height = small.height;
       out.getContext('2d').drawImage(small, 0, 0);
@@ -65,29 +79,31 @@
     }, 20);
   }
 
-  function savePage() {
-    var busy = $('#filter-busy');
-    busy.hidden = false;
-    setTimeout(function () {
-      var full = rotateCanvas(edit.base, edit.rot);
-      if (edit.mode !== 'original') Enhance.apply(full, edit.mode);
-      var thumb = downscale(full, 420);
-      var page = {
-        id: 'p' + Date.now() + Math.floor(Math.random() * 1000),
-        canvas: full,
-        w: full.width,
-        h: full.height,
-        thumb: thumb.toDataURL('image/jpeg', 0.72),
-        dataUrl: full.toDataURL('image/jpeg', 0.92)
-      };
-      state.pages.push(page);
-      store.put(page).catch(function () {});
-      busy.hidden = true;
-      window.DS.stopCamera();
-      window.DS.show('screen-pages');
-      renderPages();
-      toast('اتحفظت الصفحة (' + state.pages.length + ')');
-    }, 20);
+  // Turn the page on screen into a stored page (once).
+  function commitPage() {
+    if (!edit) return null;
+    if (pendingPage) return pendingPage;
+    var full = rotateCanvas(edit.base, edit.rot);
+    if (edit.mode !== 'original') Enhance.apply(full, edit.mode);
+    var thumb = downscale(full, 420);
+    var page = {
+      id: 'p' + Date.now() + Math.floor(Math.random() * 1000),
+      canvas: full,
+      w: full.width,
+      h: full.height,
+      thumb: thumb.toDataURL('image/jpeg', 0.72),
+      dataUrl: full.toDataURL('image/jpeg', 0.92)
+    };
+    state.pages.push(page);
+    pendingPage = page;
+    store.put(page).catch(function () {});
+    updateReviewCount();
+    return page;
+  }
+
+  function resetAfterSave() {
+    edit = null;
+    pendingPage = null;
   }
 
   // ================= pages =================
@@ -103,7 +119,7 @@
 
       var img = document.createElement('img');
       img.src = p.thumb;
-      img.alt = 'صفحة ' + (i + 1);
+      img.alt = 'page ' + (i + 1);
       card.appendChild(img);
 
       var num = document.createElement('span');
@@ -116,20 +132,20 @@
 
       var up = document.createElement('button');
       up.textContent = '↑';
-      up.title = 'تحريك لبره';
+      up.title = 'Move up';
       up.disabled = i === 0;
       up.onclick = function () { move(i, -1); };
       actions.appendChild(up);
 
       var del = document.createElement('button');
       del.textContent = '✕';
-      del.title = 'حذف';
+      del.title = 'Delete';
       del.onclick = function () { removeAt(i); };
       actions.appendChild(del);
 
       var down = document.createElement('button');
       down.textContent = '↓';
-      down.title = 'تحريك لجوه';
+      down.title = 'Move down';
       down.disabled = i === state.pages.length - 1;
       down.onclick = function () { move(i, 1); };
       actions.appendChild(down);
@@ -141,17 +157,20 @@
     $('#pages-count').textContent = state.pages.length;
     var has = state.pages.length > 0;
     ['btn-pdf', 'btn-save-images', 'btn-kalemati'].forEach(function (id) {
-      document.getElementById(id).disabled = !has;
+      var el = document.getElementById(id);
+      if (el) el.disabled = !has;
     });
-    $('#pages-title').textContent = has ? state.pages.length + ' صفحة' : 'الصفحات';
+    var title = $('#pages-title');
+    if (title) title.textContent = has ? t('pagesTitle') + ' (' + state.pages.length + ')' : t('pagesTitle');
+    updateReviewCount();
   }
 
   function move(i, dir) {
     var j = i + dir;
     if (j < 0 || j >= state.pages.length) return;
-    var t = state.pages[i];
+    var tmp = state.pages[i];
     state.pages[i] = state.pages[j];
-    state.pages[j] = t;
+    state.pages[j] = tmp;
     store.saveOrder(state.pages.map(function (p) { return p.id; })).catch(function () {});
     renderPages();
   }
@@ -165,7 +184,7 @@
 
   function clearAll() {
     if (!state.pages.length) return;
-    if (!confirm('أمسح كل الصفحات المحفوظة؟')) return;
+    if (!confirm(t('tClear'))) return;
     state.pages.slice().forEach(function (p) { store.remove(p.id).catch(function () {}); });
     state.pages = [];
     renderPages();
@@ -189,6 +208,8 @@
   }
 
   function buildPdf(quality, pageSize) {
+    quality = quality || pdfQuality;
+    pageSize = pageSize || pdfSize;
     var jobs = state.pages.map(function (p) { return pageCanvas(p); });
     return Promise.all(jobs).then(function (canvases) {
       var imgs = [];
@@ -196,7 +217,7 @@
         if (!c) return;
         imgs.push({ dataUrl: c.toDataURL('image/jpeg', quality), width: c.width, height: c.height });
       });
-      if (!imgs.length) throw new Error('مفيش صفحات');
+      if (!imgs.length) throw new Error('no pages');
       return ScanPDF.build(imgs, { pageSize: pageSize, margin: pageSize === 'fit' ? 0 : 14 });
     });
   }
@@ -209,11 +230,12 @@
   }
 
   function deliver(blob, name, mime) {
-    var file = new File([blob], name, { type: mime });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      navigator.share({ files: [file], title: name }).then(function () {
-        toast('اتفتح قائمة المشاركة');
-      }).catch(function () { downloadBlob(blob, name); });
+    var file;
+    try { file = new File([blob], name, { type: mime }); } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: name }).catch(function () {
+        downloadBlob(blob, name);
+      });
       return;
     }
     downloadBlob(blob, name);
@@ -230,12 +252,23 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
     }, 1500);
-    toast('نزل الملف: ' + name, 4000);
+    toast(t('tDownloaded') + ': ' + name, 3500);
   }
 
-  function exportPdf(quality, pageSize, openKalemati) {
-    toast('بجهّز الـPDF…', 5000);
-    return buildPdf(quality, pageSize).then(function (blob) {
+  // The single primary action: commit whatever is on screen, build the PDF from
+  // every page, and hand it to the share sheet in the same step.
+  function savePdfNow(openKalemati) {
+    var busy = $('#review-busy');
+    if (busy) busy.hidden = false;
+    if (edit) commitPage();
+    if (!state.pages.length) {
+      if (busy) busy.hidden = true;
+      toast(t('tNoPages'));
+      return Promise.resolve(null);
+    }
+    toast(t('tBuilding'), 4000);
+    return buildPdf(pdfQuality, pdfSize).then(function (blob) {
+      if (busy) busy.hidden = true;
       var name = fileName('pdf');
       if (openKalemati) {
         downloadBlob(blob, name);
@@ -245,17 +278,44 @@
       } else {
         deliver(blob, name, 'application/pdf');
       }
+      resetAfterSave();
+      renderPages();
+      window.DS.show('screen-pages');
       return blob;
     }).catch(function (e) {
-      toast('فشل إنشاء الـPDF: ' + (e && e.message ? e.message : 'خطأ'));
+      if (busy) busy.hidden = true;
+      toast(t('tPdfFail'));
+      return null;
     });
+  }
+
+  function saveJpgNow() {
+    var page = commitPage();
+    if (!page) { toast(t('tNoPages')); return; }
+    pageCanvas(page).then(function (c) {
+      if (!c) return;
+      c.toBlob(function (blob) {
+        if (blob) deliver(blob, fileName('jpg'), 'image/jpeg');
+        resetAfterSave();
+        renderPages();
+        window.DS.show('screen-pages');
+      }, 'image/jpeg', 0.92);
+    });
+  }
+
+  function addAnotherPage() {
+    commitPage();
+    resetAfterSave();
+    renderPages();
+    window.DS.show('screen-camera');
+    window.DS.startCamera();
   }
 
   function saveImages() {
     if (!state.pages.length) return;
     var i = 0;
     function next() {
-      if (i >= state.pages.length) { toast('خلصت الصور'); return; }
+      if (i >= state.pages.length) { toast(t('tImagesDone')); return; }
       var p = state.pages[i++];
       pageCanvas(p).then(function (c) {
         if (!c) return next();
@@ -329,11 +389,9 @@
         });
       },
       saveOrder: function (ids) {
-        return open().then(function (db) {
+        return open().then(function () {
           return new Promise(function (resolve) {
-            try {
-              localStorage.setItem('ds-order', JSON.stringify(ids));
-            } catch (e) {}
+            try { localStorage.setItem('ds-order', JSON.stringify(ids)); } catch (e) {}
             resolve();
           });
         });
@@ -364,51 +422,75 @@
     }).catch(function () { return 0; });
   }
 
+  // ================= guides =================
+  var GUIDES = [
+    { href: 'image-to-pdf.html', en: 'Image to PDF', ar: 'تحويل صورة إلى PDF' },
+    { href: 'scanner-online.html', en: 'Online scanner', ar: 'سكانر أونلاين' },
+    { href: 'document-scan.html', en: 'Scanning documents', ar: 'تصوير مستندات' },
+    { href: 'scan-with-camera.html', en: 'Scan with the camera', ar: 'مسح وثيقة بالكاميرا' }
+  ];
+
+  function renderGuides() {
+    var nav = $('#guides');
+    if (!nav) return;
+    var ar = window.I18N && window.I18N.lang === 'ar';
+    nav.innerHTML = '';
+    GUIDES.forEach(function (g) {
+      var a = document.createElement('a');
+      a.href = g.href;
+      a.textContent = ar ? g.ar : g.en;
+      nav.appendChild(a);
+    });
+  }
+
   // ================= init =================
   function init() {
-    document.querySelectorAll('#filter-chips .chip').forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        document.querySelectorAll('#filter-chips .chip').forEach(function (c) {
-          c.classList.remove('active');
-        });
-        chip.classList.add('active');
-        edit.mode = chip.dataset.mode;
+    var chips = document.querySelectorAll('#review-chips .chip');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].addEventListener('click', function () {
+        for (var j = 0; j < chips.length; j++) chips[j].classList.remove('active');
+        this.classList.add('active');
+        edit.mode = this.dataset.mode;
         buildPreview();
       });
+    }
+
+    $('#btn-save-pdf').addEventListener('click', function () { savePdfNow(false); });
+    $('#btn-add-page').addEventListener('click', addAnotherPage);
+    $('#btn-save-jpg').addEventListener('click', saveJpgNow);
+    $('#btn-more').addEventListener('click', function () { $('#modal-pdf').hidden = false; });
+    $('#btn-review-back').addEventListener('click', function () {
+      resetAfterSave();
+      window.DS.show('screen-camera');
+      window.DS.startCamera();
+    });
+    $('#btn-review-pages').addEventListener('click', function () {
+      window.DS.show('screen-pages');
     });
 
-    $('#btn-filter-save').addEventListener('click', savePage);
-    $('#btn-rotate-filter').addEventListener('click', function () {
-      edit.rot = (edit.rot + 90) % 360;
-      buildPreview();
-    });
-
-    $('#btn-pdf').addEventListener('click', function () {
-      $('#modal-pdf').hidden = false;
-    });
-    $('#btn-pdf-cancel').addEventListener('click', function () {
-      $('#modal-pdf').hidden = true;
-    });
+    $('#btn-pdf').addEventListener('click', function () { $('#modal-pdf').hidden = false; });
+    $('#btn-pdf-cancel').addEventListener('click', function () { $('#modal-pdf').hidden = true; });
     $('#btn-pdf-go').addEventListener('click', function () {
-      var q = parseFloat($('#pdf-quality').value);
-      var size = $('#pdf-size').value;
+      pdfQuality = parseFloat($('#pdf-quality').value);
+      pdfSize = $('#pdf-size').value;
       $('#modal-pdf').hidden = true;
-      exportPdf(q, size, false);
+      savePdfNow(false);
     });
 
     $('#btn-save-images').addEventListener('click', saveImages);
-    $('#btn-kalemati').addEventListener('click', function () {
-      exportPdf(0.9, 'a4', true);
-    });
+    $('#btn-kalemati').addEventListener('click', function () { savePdfNow(true); });
     $('#btn-pages-menu').addEventListener('click', clearAll);
+
+    renderGuides();
   }
 
   window.Flows = {
     init: init,
-    openFilter: openFilter,
+    openReview: openReview,
     renderPages: renderPages,
+    renderGuides: renderGuides,
     restore: restore,
-    exportPdf: exportPdf,
-    buildPdf: buildPdf
+    buildPdf: buildPdf,
+    savePdfNow: savePdfNow
   };
 })();

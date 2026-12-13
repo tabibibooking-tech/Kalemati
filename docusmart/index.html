@@ -1,59 +1,60 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
 <meta name="theme-color" content="#0f1115">
-<meta name="description" content="DocuSmart — ماسح مستندات يعمل في المتصفح: كشف حدود الورقة، تصحيح المنظور، تحسين الصورة، وتصدير PDF. بدون تثبيت وبدون رسوم.">
-<title>DocuSmart — ماسح المستندات</title>
+<meta name="description" content="DocuSmart — scan documents in your browser: page-edge detection, perspective correction, enhancement and PDF export. No install, no fees, nothing leaves your phone.">
+<title>DocuSmart — Document Scanner</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=8">
+<link rel="stylesheet" href="css/app.css?v=9">
 </head>
 <body>
 
 <!-- ============ CAMERA ============ -->
 <section class="screen active" id="screen-camera">
   <header class="topbar">
-    <a class="brand" href="../" aria-label="كلماتي">
+    <a class="brand" href="../" aria-label="Kalemati">
       <span class="brand-mark">DS</span>
       <span class="brand-name">DocuSmart</span>
     </a>
     <div class="topbar-actions">
-      <button class="icon-btn" id="btn-torch" title="الفلاش" aria-label="الفلاش">⚡</button>
-      <button class="icon-btn" id="btn-switch" title="تبديل الكاميرا" aria-label="تبديل الكاميرا">⟳</button>
-      <button class="icon-btn" id="btn-close-camera" title="رجوع" aria-label="رجوع">✕</button>
+      <button class="lang-btn" id="btn-lang" title="Language">ع</button>
+      <button class="icon-btn" id="btn-torch" data-i18n-title="torch" aria-label="Flash">⚡</button>
+      <button class="icon-btn" id="btn-switch" data-i18n-title="switchCam" aria-label="Switch camera">⟳</button>
+      <button class="icon-btn" id="btn-close-camera" data-i18n-title="close" aria-label="Close">✕</button>
     </div>
   </header>
 
   <div class="stage" id="stage">
     <video id="video" playsinline muted autoplay></video>
     <canvas id="overlay"></canvas>
-    <div class="hint" id="hint">وجّه الكاميرا ناحية الورقة</div>
+    <div class="hint" id="hint" data-i18n="hint">Point at the page</div>
     <div class="flash" id="flash"></div>
   </div>
 
   <div class="controls">
     <button class="side-btn" id="btn-gallery">
       <span class="side-ico">🖼</span>
-      <span>من المعرض</span>
+      <span data-i18n="gallery">Gallery</span>
     </button>
 
-    <button class="shutter" id="btn-shutter" aria-label="التقاط">
+    <button class="shutter" id="btn-shutter" aria-label="Capture">
       <span class="shutter-ring"></span>
     </button>
 
     <button class="side-btn" id="btn-auto" data-on="1">
       <span class="side-ico">🎯</span>
-      <span>كشف تلقائي</span>
+      <span data-i18n="auto">Auto-detect</span>
     </button>
   </div>
 
   <button class="pages-pill" id="btn-pages">
-    <span id="pages-count">0</span> صفحة محفوظة
+    <span id="pages-count">0</span> <span data-i18n="pagesPill">pages</span>
   </button>
 
   <input type="file" id="file-input" accept="image/*" multiple hidden>
@@ -62,42 +63,48 @@
 <!-- ============ CROP ============ -->
 <section class="screen" id="screen-crop">
   <header class="topbar">
-    <button class="icon-btn" id="btn-crop-back" aria-label="إلغاء">✕</button>
-    <h1 class="title">تعديل الحدود</h1>
-    <button class="text-btn" id="btn-crop-done">تم</button>
+    <button class="icon-btn" id="btn-crop-back" aria-label="Cancel">✕</button>
+    <h1 class="title" data-i18n="cropTitle">Adjust corners</h1>
+    <button class="text-btn" id="btn-crop-done" data-i18n="done">Confirm</button>
   </header>
   <div class="crop-stage" id="crop-stage">
     <canvas id="crop-canvas"></canvas>
     <div class="loupe" id="loupe" hidden><canvas id="loupe-canvas" width="220" height="220"></canvas></div>
   </div>
   <div class="bottom-bar">
-    <button class="ghost-btn" id="btn-redetect">كشف تلقائي</button>
-    <button class="ghost-btn" id="btn-fullframe">كل الصورة</button>
-    <button class="ghost-btn" id="btn-flip-crop">اقلب</button>
-    <button class="ghost-btn" id="btn-rotate-crop">تدوير</button>
+    <button class="ghost-btn" id="btn-redetect" data-i18n="redetect">Auto-detect</button>
+    <button class="ghost-btn" id="btn-fullframe" data-i18n="fullFrame">Full frame</button>
+    <button class="ghost-btn" id="btn-flip-crop" data-i18n="flip">Flip</button>
+    <button class="ghost-btn" id="btn-rotate-crop" data-i18n="rotate">Rotate</button>
   </div>
 </section>
 
-<!-- ============ FILTER ============ -->
-<section class="screen" id="screen-filter">
+<!-- ============ REVIEW (one primary action) ============ -->
+<section class="screen" id="screen-review">
   <header class="topbar">
-    <button class="icon-btn" id="btn-filter-back" aria-label="رجوع">↩</button>
-    <h1 class="title">تحسين الصورة</h1>
-    <button class="text-btn" id="btn-filter-save">حفظ الصفحة</button>
+    <button class="icon-btn" id="btn-review-back" aria-label="Back">↩</button>
+    <h1 class="title" data-i18n="reviewTitle">Review</h1>
+    <button class="count-btn" id="btn-review-pages"><span id="review-count">0</span></button>
   </header>
-  <div class="filter-stage">
-    <canvas id="filter-canvas"></canvas>
-    <div class="busy" id="filter-busy" hidden><span class="spinner"></span> جاري المعالجة…</div>
+  <div class="review-stage">
+    <canvas id="review-canvas"></canvas>
+    <div class="busy" id="review-busy" hidden><span class="spinner"></span> <span data-i18n="processing">Processing…</span></div>
   </div>
-  <div class="chips" id="filter-chips">
-    <button class="chip" data-mode="original">أصلي</button>
-    <button class="chip active" data-mode="color">ملوّن</button>
-    <button class="chip" data-mode="gray">رمادي</button>
-    <button class="chip" data-mode="bw">أبيض وأسود</button>
+  <div class="chips" id="review-chips">
+    <button class="chip" data-mode="original" data-i18n="styleOriginal">Original</button>
+    <button class="chip active" data-mode="color" data-i18n="styleColor">Color</button>
+    <button class="chip" data-mode="gray" data-i18n="styleGray">Gray</button>
+    <button class="chip" data-mode="bw" data-i18n="styleBW">B&amp;W</button>
   </div>
-  <div class="bottom-bar">
-    <button class="ghost-btn" id="btn-rotate-filter">تدوير 90°</button>
-    <button class="ghost-btn" id="btn-crop-again">تعديل الحدود</button>
+  <div class="save-bar">
+    <button class="primary-btn big" id="btn-save-pdf" data-i18n="savePdf">Save PDF</button>
+    <div class="sub-actions">
+      <button class="link-btn" id="btn-add-page" data-i18n="addPage">Add page</button>
+      <span class="dot">·</span>
+      <button class="link-btn" id="btn-save-jpg" data-i18n="jpg">JPG</button>
+      <span class="dot">·</span>
+      <button class="link-btn" id="btn-more" data-i18n="more">More</button>
+    </div>
   </div>
 </section>
 
@@ -108,72 +115,67 @@
       <span class="brand-mark">DS</span>
       <span class="brand-name">DocuSmart</span>
     </a>
-    <h1 class="title" id="pages-title">الصفحات</h1>
-    <button class="icon-btn" id="btn-pages-menu" aria-label="مسح الكل">🗑</button>
+    <h1 class="title" id="pages-title" data-i18n="pagesTitle">Pages</h1>
+    <button class="icon-btn" id="btn-pages-menu" aria-label="Delete all">🗑</button>
   </header>
 
   <div class="pages-wrap">
     <div class="empty" id="pages-empty">
       <div class="empty-ico">📄</div>
-      <p>مفيش صفحات لسه</p>
-      <p class="muted">اضغط + وصوّر أول ورقة</p>
-      <nav class="guides">
-        <a href="image-to-pdf.html">تحويل صورة إلى PDF</a>
-        <a href="scanner-online.html">سكانر أونلاين</a>
-        <a href="document-scan.html">تصوير مستندات</a>
-        <a href="scan-with-camera.html">مسح وثيقة بالكاميرا</a>
-      </nav>
+      <p data-i18n="emptyTitle">No pages yet</p>
+      <p class="muted" data-i18n="emptyHint">Tap + and scan your first page</p>
+      <nav class="guides" id="guides"></nav>
     </div>
     <div class="page-grid" id="page-grid"></div>
   </div>
 
   <div class="export-bar">
-    <button class="primary-btn" id="btn-pdf" disabled>إنشاء PDF</button>
+    <button class="primary-btn" id="btn-pdf" data-i18n="exportPdf" disabled>Create PDF</button>
     <div class="row">
-      <button class="ghost-btn" id="btn-save-images" disabled>حفظ صور</button>
-      <button class="ghost-btn" id="btn-kalemati" disabled>أدوات كلماتي</button>
+      <button class="ghost-btn" id="btn-save-images" data-i18n="saveImages" disabled>Save images</button>
+      <button class="ghost-btn" id="btn-kalemati" data-i18n="kalematiTools" disabled>Kalemati PDF tools</button>
     </div>
   </div>
 
-  <button class="fab" id="btn-add" aria-label="إضافة صفحة">+</button>
+  <button class="fab" id="btn-add" aria-label="Add page">+</button>
 </section>
 
 <!-- ============ PDF OPTIONS MODAL ============ -->
 <div class="modal" id="modal-pdf" hidden>
   <div class="modal-card">
-    <h2>إعدادات الـPDF</h2>
+    <h2 data-i18n="pdfSettings">PDF settings</h2>
     <label class="field">
-      <span>مقاس الصفحة</span>
+      <span data-i18n="pageSize">Page size</span>
       <select id="pdf-size">
-        <option value="a4">A4</option>
-        <option value="letter">Letter</option>
-        <option value="fit">بمقاس الصورة</option>
+        <option value="a4" data-i18n="sizeA4">A4</option>
+        <option value="letter" data-i18n="sizeLetter">Letter</option>
+        <option value="fit" data-i18n="sizeFit">Image size</option>
       </select>
     </label>
     <label class="field">
-      <span>الجودة</span>
+      <span data-i18n="quality">Quality</span>
       <select id="pdf-quality">
-        <option value="0.92">عالية (ملف أكبر)</option>
-        <option value="0.82" selected>متوسطة (موصى بها)</option>
-        <option value="0.7">صغيرة (واتساب)</option>
+        <option value="0.92" data-i18n="qHigh">High (larger file)</option>
+        <option value="0.82" selected data-i18n="qMed">Medium (recommended)</option>
+        <option value="0.7" data-i18n="qSmall">Small (WhatsApp)</option>
       </select>
     </label>
     <div class="modal-actions">
-      <button class="ghost-btn" id="btn-pdf-cancel">إلغاء</button>
-      <button class="primary-btn" id="btn-pdf-go">إنشاء</button>
+      <button class="ghost-btn" id="btn-pdf-cancel" data-i18n="cancel">Cancel</button>
+      <button class="primary-btn" id="btn-pdf-go" data-i18n="create">Create</button>
     </div>
   </div>
 </div>
 
-<!-- ============ TOAST ============ -->
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/imageio.js?v=8"></script>
-<script src="js/warp.js?v=8"></script>
-<script src="js/detect.js?v=8"></script>
-<script src="js/enhance.js?v=8"></script>
-<script src="js/pdf.js?v=8"></script>
-<script src="js/app.js?v=8"></script>
-<script src="js/flows.js?v=8"></script>
+<script src="js/i18n.js?v=9"></script>
+<script src="js/imageio.js?v=9"></script>
+<script src="js/warp.js?v=9"></script>
+<script src="js/detect.js?v=9"></script>
+<script src="js/enhance.js?v=9"></script>
+<script src="js/pdf.js?v=9"></script>
+<script src="js/app.js?v=9"></script>
+<script src="js/flows.js?v=9"></script>
 </body>
 </html>

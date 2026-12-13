@@ -3,6 +3,7 @@
   'use strict';
 
   var $ = function (s) { return document.querySelector(s); };
+  function T(k) { return window.I18N ? window.I18N.t(k) : k; }
   var state = {
     pages: [],
     stream: null,
@@ -18,7 +19,7 @@
   window.DS = { state: state, $: $ };
 
   // ---------------- screens ----------------
-  var screens = ['screen-camera', 'screen-crop', 'screen-filter', 'screen-pages'];
+  var screens = ['screen-camera', 'screen-crop', 'screen-review', 'screen-pages'];
   function show(id) {
     screens.forEach(function (s) {
       document.getElementById(s).classList.toggle('active', s === id);
@@ -58,7 +59,7 @@
   function startCamera() {
     stopCamera();
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      toast('المتصفح ده مش بيدعم الكاميرا — استخدم "من المعرض"');
+      toast(T('tNoCam'));
       return Promise.resolve(false);
     }
     return navigator.mediaDevices.getUserMedia(constraints()).then(function (stream) {
@@ -70,10 +71,10 @@
       startDetectLoop();
       return true;
     }).catch(function (err) {
-      var m = 'مش قادر أفتح الكاميرا';
-      if (err && err.name === 'NotAllowedError') m = 'لازم تسمح للمتصفح بالكاميرا';
-      else if (err && err.name === 'NotFoundError') m = 'مفيش كاميرا متاحة';
-      toast(m + ' — استخدم "من المعرض"', 4000);
+      var m = T('tNoCam');
+      if (err && err.name === 'NotAllowedError') m = T('tCamDenied');
+      else if (err && err.name === 'NotFoundError') m = T('tCamNone');
+      toast(m + ' — ' + T('tNoCam'), 4000);
       return false;
     });
   }
@@ -222,6 +223,7 @@
     openCrop(frame, quad);
   }
   window.DS.capture = capture;
+  window.DS.startCamera = startCamera;
 
   function openCrop(sourceCanvas, quad) {
     state.source = sourceCanvas;
@@ -230,7 +232,7 @@
     } else {
       var d = Detect.detect(sourceCanvas);
       state.quad = d.quad;
-      if (!d.detected) toast('مش لاقي حدود واضحة — عدّل الأركان بنفسك', 3200);
+      if (!d.detected) toast(T('tNoBound'), 3200);
     }
     show('screen-crop');
     layoutCrop();
@@ -432,19 +434,19 @@
         var ctx = overlay.getContext('2d');
         ctx.clearRect(0, 0, overlay.width, overlay.height);
       }
-      toast(state.autoDetect ? 'الكشف التلقائي شغال' : 'الكشف التلقائي مقفول');
+      toast(state.autoDetect ? T('tAutoOn') : T('tAutoOff'));
     });
 
     $('#btn-torch').addEventListener('click', function () {
       if (!state.stream) return;
       var track = state.stream.getVideoTracks()[0];
-      if (!track || !track.getCapabilities) { toast('الفلاش مش متاح'); return; }
+      if (!track || !track.getCapabilities) { toast(T('tTorchOff')); return; }
       var caps = track.getCapabilities();
-      if (!caps.torch) { toast('الفلاش مش متاح على الكاميرا دي'); return; }
+      if (!caps.torch) { toast(T('tTorchNo')); return; }
       state.torchOn = !state.torchOn;
       track.applyConstraints({ advanced: [{ torch: state.torchOn }] }).then(function () {
         $('#btn-torch').classList.toggle('on', state.torchOn);
-      }).catch(function () { toast('مش قادر أتحكم في الفلاش'); });
+      }).catch(function () { toast(T('tTorchFail')); });
     });
 
     $('#btn-gallery').addEventListener('click', function () {
@@ -465,14 +467,14 @@
     });
     $('#btn-crop-done').addEventListener('click', function () {
       var out = Warp.warp(state.source, state.quad, { maxEdge: 3200 });
-      if (!out) { toast('مش قادر أعدّل الحدود دي، جرّب تاني'); return; }
-      window.Flows.openFilter(out);
+      if (!out) { toast(T('tWarpFail')); return; }
+      window.Flows.openReview(out);
     });
     $('#btn-redetect').addEventListener('click', function () {
       var d = Detect.detect(state.source);
       state.quad = d.quad;
       drawCrop();
-      toast(d.detected ? 'تم كشف الحدود' : 'مش لاقي حدود واضحة');
+      toast(d.detected ? T('tFound') : T('tNotFound'));
     });
     $('#btn-fullframe').addEventListener('click', function () {
       var w = state.source.width, h = state.source.height;
@@ -489,15 +491,11 @@
       });
     }
 
-    // filter screen
-    $('#btn-filter-back').addEventListener('click', function () {
-      show('screen-crop');
-      layoutCrop();
-    });
-    $('#btn-crop-again').addEventListener('click', function () {
-      show('screen-crop');
-      layoutCrop();
-    });
+    // language toggle
+    var langBtn = $('#btn-lang');
+    if (langBtn) {
+      langBtn.addEventListener('click', function () { window.I18N.toggle(); });
+    }
 
     window.addEventListener('resize', function () {
       if (document.getElementById('screen-crop').classList.contains('active')) layoutCrop();
@@ -534,13 +532,14 @@
     loader.then(function (canvas) {
       openCrop(canvas, null);
     }).catch(function () {
-      toast('مش قادر أفتح الصورة دي');
+      toast(T('tDecodeFail'));
     });
   }
   window.DS.loadImageFile = loadImageFile;
 
   // ---------------- boot ----------------
   document.addEventListener('DOMContentLoaded', function () {
+    if (window.I18N) window.I18N.init();
     bind();
     if (window.Flows && window.Flows.init) window.Flows.init();
     // restore saved pages
@@ -548,7 +547,7 @@
       window.Flows.restore().then(function (n) {
         if (n > 0) {
           show('screen-pages');
-          toast('رجّعت ' + n + ' صفحة محفوظة');
+          toast(T('tRestored') + ' (' + n + ')');
         } else {
           show('screen-camera');
           startCamera();
@@ -567,6 +566,13 @@
       navigator.serviceWorker.register('sw.js').catch(function () {});
     });
   }
+
+  window.DS.onLanguageChange = function () {
+    if (window.Flows) {
+      window.Flows.renderPages();
+      window.Flows.renderGuides();
+    }
+  };
 
   // pause camera when tab hidden
   document.addEventListener('visibilitychange', function () {
