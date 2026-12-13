@@ -464,7 +464,7 @@
       startCamera();
     });
     $('#btn-crop-done').addEventListener('click', function () {
-      var out = Warp.warp(state.source, state.quad, { maxEdge: 2400 });
+      var out = Warp.warp(state.source, state.quad, { maxEdge: 3200 });
       if (!out) { toast('مش قادر أعدّل الحدود دي، جرّب تاني'); return; }
       window.Flows.openFilter(out);
     });
