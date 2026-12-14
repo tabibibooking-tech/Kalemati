@@ -266,11 +266,13 @@
     return out;
   }
 
-  function detect(sourceCanvas) {
+  function detect(sourceCanvas, opts) {
+    opts = opts || {};
     var W = sourceCanvas.width, H = sourceCanvas.height;
-    var sw = WORK;
+    var sw = opts.fast ? 300 : WORK;
     var sh = Math.max(1, Math.round(H * sw / W));
-    if (sh > 560) { sh = 560; sw = Math.round(W * sh / H); }
+    var maxH = opts.fast ? 380 : 560;
+    if (sh > maxH) { sh = maxH; sw = Math.round(W * sh / H); }
     var small = document.createElement('canvas');
     small.width = sw; small.height = sh;
     var sctx = small.getContext('2d', { willReadFrequently: true });
@@ -395,7 +397,7 @@
     if (!best || bestScore < 0.12) return inset(0.15);
 
     // refine sides onto the edge map, then sanity-check the result
-    var refined = refine(best.quad, mag, sw, sh);
+    var refined = opts.fast ? null : refine(best.quad, mag, sw, sh);
     var quad = best.quad;
     if (refined) {
       var refArea = quadArea(refined) / total;

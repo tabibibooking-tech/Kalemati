@@ -130,7 +130,7 @@
     c.getContext('2d').drawImage(video, vis.sx, vis.sy, vis.sw, vis.sh, 0, 0, dw, dh);
 
     var res = null;
-    try { res = Detect.detect(c); } catch (e) { res = null; }
+    try { res = Detect.detect(c, { fast: true }); } catch (e) { res = null; }
     if (!res) return;
 
     var k = vis.sw / dw;
@@ -213,12 +213,20 @@
 
     var frame = grabFrame();
     var quad = null;
-    var vis = previewSourceRect();
-    if (state.lastDetect && vis) {
-      var k = frame.width / vis.sw;
-      quad = state.lastDetect.quad.map(function (p) {
-        return { x: (p.x - vis.sx) * k, y: (p.y - vis.sy) * k };
-      });
+    // detect again on the full-resolution frame: the live overlay runs in a
+    // fast mode, the shot deserves the precise one
+    try {
+      var d = Detect.detect(frame);
+      quad = d.quad;
+      if (!d.detected) quad = null;
+    } catch (e) {
+      var vis = previewSourceRect();
+      if (state.lastDetect && vis) {
+        var k = frame.width / vis.sw;
+        quad = state.lastDetect.quad.map(function (p) {
+          return { x: (p.x - vis.sx) * k, y: (p.y - vis.sy) * k };
+        });
+      }
     }
     openCrop(frame, quad);
   }
