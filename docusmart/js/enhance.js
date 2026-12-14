@@ -91,7 +91,28 @@
         integ[(y + 1) * (w + 1) + (x + 1)] = integ[y * (w + 1) + (x + 1)] + rowSum;
       }
     }
-    var R = Math.max(10, Math.round(Math.min(w, h) / 14));
+    var R = Math.max(16, Math.round(Math.min(w, h) / 6));
+
+    // Only worth doing when the lighting actually varies across the page. On an
+    // evenly lit page this step would just add artefacts.
+    var lo = Infinity, hi = 0;
+    for (var gy = 0; gy <= 4; gy++) {
+      for (var gx = 0; gx <= 4; gx++) {
+        var sx0 = Math.round((w - 1) * gx / 4), sy0 = Math.round((h - 1) * gy / 4);
+        var bx0 = Math.max(0, sx0 - R), bx1 = Math.min(w - 1, sx0 + R);
+        var by0 = Math.max(0, sy0 - R), by1 = Math.min(h - 1, sy0 + R);
+        var barea = (bx1 - bx0 + 1) * (by1 - by0 + 1);
+        var bsum = integ[(by1 + 1) * (w + 1) + (bx1 + 1)]
+          - integ[by0 * (w + 1) + (bx1 + 1)]
+          - integ[(by1 + 1) * (w + 1) + bx0]
+          + integ[by0 * (w + 1) + bx0];
+        var bmean = bsum / barea;
+        if (bmean < lo) lo = bmean;
+        if (bmean > hi) hi = bmean;
+      }
+    }
+    if (lo < 1 || hi / lo < 1.22) return;
+
     for (var yy = 0; yy < h; yy++) {
       var y0 = yy - R < 0 ? 0 : yy - R, y1 = yy + R > h - 1 ? h - 1 : yy + R;
       for (var xx = 0; xx < w; xx++) {
@@ -104,8 +125,8 @@
         var mean = sum / area;
         if (mean < 1) mean = 1;
         var gain = target / mean;
-        if (gain > 3.4) gain = 3.4;
-        if (gain < 0.55) gain = 0.55;
+        if (gain > 2.4) gain = 2.4;
+        if (gain < 0.7) gain = 0.7;
         var q = (yy * w + xx) * 4;
         data[q] = Math.min(255, data[q] * gain);
         data[q + 1] = Math.min(255, data[q + 1] * gain);
