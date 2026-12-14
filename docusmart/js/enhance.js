@@ -88,7 +88,7 @@
     // instead of a box mean. A mean straddles a hard shadow edge and leaves a
     // halo; the paper's own brightness does not care which side of the edge it
     // is on, so the correction tracks the edge without smearing it.
-    var BS = Math.max(6, Math.round(Math.min(w, h) / 70));
+    var BS = Math.max(6, Math.round(Math.min(w, h) / 140));
     var gw = Math.ceil(w / BS), gh = Math.ceil(h / BS);
     var field = new Float32Array(gw * gh);
     var hb = new Uint32Array(256);
@@ -101,24 +101,23 @@
           var ro = y * w;
           for (var x = x0; x < x1; x++) { hb[lum[ro + x]]++; cnt++; }
         }
-        field[by * gw + bx] = cnt ? percentileFromHist(hb, cnt, 0.80) : 0;
+        field[by * gw + bx] = cnt ? percentileFromHist(hb, cnt, 0.75) : 0;
       }
     }
-    // 3x3 max: a block that fell entirely inside thick ink must not drag the
-    // estimate down and punch a white hole in the stroke.
+    // 3x3 mean on the grid: averages out a block that landed entirely on ink,
+    // and is still tight enough to follow a shadow edge's falloff.
     var mx = new Float32Array(gw * gh);
-    for (var j = 0; j < gh; j++) {
-      for (var i = 0; i < gw; i++) {
-        var m = 0;
+    for (var jj2 = 0; jj2 < gh; jj2++) {
+      for (var ii2 = 0; ii2 < gw; ii2++) {
+        var sum0 = 0, c0 = 0;
         for (var dj = -1; dj <= 1; dj++) {
-          var jj = j + dj; if (jj < 0 || jj >= gh) continue;
+          var jj = jj2 + dj; if (jj < 0 || jj >= gh) continue;
           for (var di = -1; di <= 1; di++) {
-            var ii = i + di; if (ii < 0 || ii >= gw) continue;
-            var v0 = field[jj * gw + ii];
-            if (v0 > m) m = v0;
+            var ii = ii2 + di; if (ii < 0 || ii >= gw) continue;
+            sum0 += field[jj * gw + ii]; c0++;
           }
         }
-        mx[j * gw + i] = m;
+        mx[jj2 * gw + ii2] = c0 ? sum0 / c0 : 0;
       }
     }
 
@@ -327,7 +326,7 @@
     whiteBalance(data, n);
 
     if (mode === 'color') {
-      flattenIllumination(data, canvas.width, canvas.height, 236);
+      flattenIllumination(data, canvas.width, canvas.height, 242);
       neutralizePaper(data, n);
       contrastStretch(data, n, 0.01, 0.99);
       levels(data, n, 0.04, 0.98, 1.0);
@@ -340,12 +339,12 @@
       }
       unsharp(data, canvas.width, canvas.height, 0.28, 1);
     } else if (mode === 'gray') {
-      flattenIllumination(data, canvas.width, canvas.height, 236);
+      flattenIllumination(data, canvas.width, canvas.height, 242);
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
       unsharp(data, canvas.width, canvas.height, 0.28, 1);
     } else if (mode === 'bw') {
-      flattenIllumination(data, canvas.width, canvas.height, 236);
+      flattenIllumination(data, canvas.width, canvas.height, 242);
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
       adaptiveBinarize(data, n, canvas.width, canvas.height, 0.90);
