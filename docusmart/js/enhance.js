@@ -75,6 +75,29 @@
     }
   }
 
+  // Levels: map the [lo,hi] input range onto black..white, then apply gamma.
+  function levels(data, n, loP, hiP, gamma) {
+    var l = luminanceOf(data, n);
+    var h = histogram(l, n);
+    var lo = percentileFromHist(h, n, loP);
+    var hi = percentileFromHist(h, n, hiP);
+    if (hi - lo < 6) return;
+    var inv = 1 / (hi - lo);
+    var g = gamma || 1;
+    var lut = new Uint8Array(256);
+    for (var i = 0; i < 256; i++) {
+      var v = (i - lo) * inv;
+      v = v < 0 ? 0 : v > 1 ? 1 : v;
+      v = Math.pow(v, g);
+      lut[i] = Math.round(v * 255);
+    }
+    for (var j = 0, p = 0; j < n; j++, p += 4) {
+      data[p] = lut[data[p]];
+      data[p + 1] = lut[data[p + 1]];
+      data[p + 2] = lut[data[p + 2]];
+    }
+  }
+
   // 3x3 box blur on a single-channel buffer (used to calm sensor noise before
   // binarising, so the black-and-white mode does not go blotchy).
   function blurGray(gray, w, h) {
@@ -113,6 +136,41 @@
         var q = idx * 4;
         var nv = same >= 2 ? v : (v ? 0 : 255);
         data[q] = data[q + 1] = data[q + 2] = nv;
+      }
+    }
+  }
+
+  // Unsharp mask: restores the micro-contrast a phone lens and JPEG both eat.
+  // This is the step that decides whether text still reads at 100% zoom.
+  function unsharp(data, w, h, amount, radius) {
+    var r = radius || 1;
+    var src = new Uint8ClampedArray(data);
+    var tmp = new Uint8ClampedArray(data.length);
+    // separable box blur, horizontal then vertical
+    for (var y = 0; y < h; y++) {
+      for (var x = 0; x < w; x++) {
+        var x0 = Math.max(0, x - r), x1 = Math.min(w - 1, x + r);
+        var n = x1 - x0 + 1;
+        for (var c = 0; c < 3; c++) {
+          var sum = 0;
+          for (var k = x0; k <= x1; k++) sum += src[(y * w + k) * 4 + c];
+          tmp[(y * w + x) * 4 + c] = sum / n;
+        }
+        tmp[(y * w + x) * 4 + 3] = 255;
+      }
+    }
+    for (var y2 = 0; y2 < h; y2++) {
+      var y0 = Math.max(0, y2 - r), y1 = Math.min(h - 1, y2 + r);
+      var m = y1 - y0 + 1;
+      for (var x2 = 0; x2 < w; x2++) {
+        for (var c2 = 0; c2 < 3; c2++) {
+          var s2 = 0;
+          for (var k2 = y0; k2 <= y1; k2++) s2 += tmp[(k2 * w + x2) * 4 + c2];
+          var blur = s2 / m;
+          var idx = (y2 * w + x2) * 4 + c2;
+          var v = src[idx] + amount * (src[idx] - blur);
+          data[idx] = v < 0 ? 0 : v > 255 ? 255 : v;
+        }
       }
     }
   }
@@ -164,7 +222,8 @@
 
     if (mode === 'color') {
       contrastStretch(data, n, 0.01, 0.99);
-      // gentle saturation lift so paper stays white but ink stays readable
+      // push paper to white and ink to black without clipping midtones
+      levels(data, n, 0.06, 0.97, 1.06);
       var sat = strength === undefined ? 1.0 : strength;
       for (var i = 0, p = 0; i < n; i++, p += 4) {
         var y = data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
@@ -172,9 +231,11 @@
         data[p + 1] = Math.min(255, y + (data[p + 1] - y) * sat);
         data[p + 2] = Math.min(255, y + (data[p + 2] - y) * sat);
       }
+      unsharp(data, canvas.width, canvas.height, 0.85, 1);
     } else if (mode === 'gray') {
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
+      unsharp(data, canvas.width, canvas.height, 0.8, 1);
     } else if (mode === 'bw') {
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
