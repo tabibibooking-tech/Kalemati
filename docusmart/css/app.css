@@ -254,3 +254,10 @@ body{
 }
 .link-btn:active{color:var(--accent)}
 .dot{color:var(--line);font-size:13px}
+
+.crop-hint{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:14px;
+  background:rgba(0,0,0,.66);color:#eef1f6;font-size:12.5px;padding:7px 14px;
+  border-radius:99px;pointer-events:none;transition:opacity .3s;white-space:nowrap;
+}
+.crop-hint.hide{opacity:0}

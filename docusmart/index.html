@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="css/app.css?v=11">
+<link rel="stylesheet" href="css/app.css?v=12">
 </head>
 <body>
 
@@ -70,9 +70,10 @@
   <div class="crop-stage" id="crop-stage">
     <canvas id="crop-canvas"></canvas>
     <div class="loupe" id="loupe" hidden><canvas id="loupe-canvas" width="220" height="220"></canvas></div>
+    <div class="crop-hint" id="crop-hint" data-i18n="cropHint">Drag a corner to fix the edges</div>
   </div>
   <div class="bottom-bar">
-    <button class="ghost-btn" id="btn-redetect" data-i18n="redetect">Auto-detect</button>
+    <button class="ghost-btn" id="btn-redetect" data-i18n="reset">Reset</button>
     <button class="ghost-btn" id="btn-fullframe" data-i18n="fullFrame">Full frame</button>
     <button class="ghost-btn" id="btn-flip-crop" data-i18n="flip">Flip</button>
     <button class="ghost-btn" id="btn-rotate-crop" data-i18n="rotate">Rotate</button>
@@ -169,13 +170,13 @@
 
 <div class="toast" id="toast" hidden></div>
 
-<script src="js/i18n.js?v=11"></script>
-<script src="js/imageio.js?v=11"></script>
-<script src="js/warp.js?v=11"></script>
-<script src="js/detect.js?v=11"></script>
-<script src="js/enhance.js?v=11"></script>
-<script src="js/pdf.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
-<script src="js/flows.js?v=11"></script>
+<script src="js/i18n.js?v=12"></script>
+<script src="js/imageio.js?v=12"></script>
+<script src="js/warp.js?v=12"></script>
+<script src="js/detect.js?v=12"></script>
+<script src="js/enhance.js?v=12"></script>
+<script src="js/pdf.js?v=12"></script>
+<script src="js/app.js?v=12"></script>
+<script src="js/flows.js?v=12"></script>
 </body>
 </html>

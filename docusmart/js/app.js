@@ -229,9 +229,11 @@
     state.source = sourceCanvas;
     if (quad && quad.length === 4) {
       state.quad = quad;
+      state.autoQuad = quad.map(function (p) { return { x: p.x, y: p.y }; });
     } else {
       var d = Detect.detect(sourceCanvas);
       state.quad = d.quad;
+      state.autoQuad = d.quad.map(function (p) { return { x: p.x, y: p.y }; });
       if (!d.detected) toast(T('tNoBound'), 3200);
     }
     show('screen-crop');
@@ -351,6 +353,8 @@
     var idx = nearestCorner(p);
     if (idx === -1) return;
     drag = { idx: idx };
+    var ch = $('#crop-hint');
+    if (ch) ch.classList.add('hide');
     cropCanvas.setPointerCapture(e.pointerId);
     showLoupe(state.quad[idx], e);
   }
@@ -471,8 +475,15 @@
       window.Flows.openReview(out);
     });
     $('#btn-redetect').addEventListener('click', function () {
+      if (state.autoQuad) {
+        state.quad = state.autoQuad.map(function (p) { return { x: p.x, y: p.y }; });
+        drawCrop();
+        toast(T('tFound'));
+        return;
+      }
       var d = Detect.detect(state.source);
       state.quad = d.quad;
+      state.autoQuad = d.quad.map(function (p) { return { x: p.x, y: p.y }; });
       drawCrop();
       toast(d.detected ? T('tFound') : T('tNotFound'));
     });
