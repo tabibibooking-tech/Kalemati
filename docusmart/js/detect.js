@@ -314,6 +314,23 @@
     for (var i4 = 0; i4 < total; i4++) maskC[i4] = mag[i4] > 0.25 ? 1 : 0;
     maskC = close(maskC, sw, sh);
 
+    // Paper is almost colourless. A saturated background (a patterned cloth, a
+    // coloured table) is not, so this separates the page from a busy surface
+    // even when the surface is just as bright.
+    var maskD = new Uint8Array(total);
+    for (var i5 = 0, p5 = 0; i5 < total; i5++, p5 += 4) {
+      var r5 = data[p5], g5 = data[p5 + 1], b5 = data[p5 + 2];
+      var mx = Math.max(r5, g5, b5), mn = Math.min(r5, g5, b5);
+      var sat = mx > 8 ? (mx - mn) / mx : 0;
+      maskD[i5] = (sat < 0.26 && lum[i5] > 70) ? 1 : 0;
+    }
+    maskD = close(close(maskD, sw, sh), sw, sh);
+
+    // a second Otsu cut, slightly looser, for pages whose shadow splits them
+    var maskE = new Uint8Array(total);
+    for (var i6 = 0; i6 < total; i6++) maskE[i6] = lum[i6] > Math.max(10, tA - 26) ? 1 : 0;
+    maskE = close(close(maskE, sw, sh), sw, sh);
+
     function quadFromMask(mask) {
       var blob = largestBlob(mask, sw, sh);
       var coverage = blob.count / total;
@@ -328,6 +345,8 @@
     var cA = quadFromMask(maskA); if (cA) candidates.push(cA);
     var cB = quadFromMask(maskB); if (cB) candidates.push(cB);
     var cC = quadFromMask(maskC); if (cC) candidates.push(cC);
+    var cD = quadFromMask(maskD); if (cD) candidates.push(cD);
+    var cE = quadFromMask(maskE); if (cE) candidates.push(cE);
     // the whole frame, only as a last resort
     candidates.push({
       quad: [{ x: 1, y: 1 }, { x: sw - 2, y: 1 }, { x: sw - 2, y: sh - 2 }, { x: 1, y: sh - 2 }],
