@@ -42,3 +42,5 @@ main{max-width:1180px;margin:0 auto;padding:0 28px}.hero{min-height:398px;displa
 .footer-alif{color:#8a6d2f;font-size:10px;font-weight:700}
 @media(max-width:850px){.alif-band{margin-inline:14px}}
 @media(max-width:600px){.alif-band{min-height:0;margin:0 0 39px;padding:22px 17px;align-items:flex-start;gap:12px}.alif-band-copy h2{font-size:20px}.alif-band-copy p{font-size:11px}.footer-alif{font-size:9px}}
+
+.footer-link-out{color:#8a6d2f;font-size:10px;font-weight:700}
