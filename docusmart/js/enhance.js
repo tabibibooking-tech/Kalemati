@@ -91,7 +91,7 @@
         integ[(y + 1) * (w + 1) + (x + 1)] = integ[y * (w + 1) + (x + 1)] + rowSum;
       }
     }
-    var R = Math.max(16, Math.round(Math.min(w, h) / 6));
+    var R = Math.max(12, Math.round(Math.min(w, h) / 16));
 
     // Only worth doing when the lighting actually varies across the page. On an
     // evenly lit page this step would just add artefacts.
@@ -125,8 +125,8 @@
         var mean = sum / area;
         if (mean < 1) mean = 1;
         var gain = target / mean;
-        if (gain > 2.4) gain = 2.4;
-        if (gain < 0.7) gain = 0.7;
+        if (gain > 3.2) gain = 3.2;
+        if (gain < 0.65) gain = 0.65;
         var q = (yy * w + xx) * 4;
         data[q] = Math.min(255, data[q] * gain);
         data[q + 1] = Math.min(255, data[q + 1] * gain);
@@ -317,12 +317,12 @@
         data[p + 1] = Math.min(255, y + (data[p + 1] - y) * sat);
         data[p + 2] = Math.min(255, y + (data[p + 2] - y) * sat);
       }
-      unsharp(data, canvas.width, canvas.height, 0.45, 1);
+      unsharp(data, canvas.width, canvas.height, 0.28, 1);
     } else if (mode === 'gray') {
       flattenIllumination(data, canvas.width, canvas.height, 236);
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
-      unsharp(data, canvas.width, canvas.height, 0.45, 1);
+      unsharp(data, canvas.width, canvas.height, 0.28, 1);
     } else if (mode === 'bw') {
       flattenIllumination(data, canvas.width, canvas.height, 236);
       toGray(data, n);
