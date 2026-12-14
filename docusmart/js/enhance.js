@@ -75,6 +75,31 @@
     }
   }
 
+  // Make the paper truly neutral: measure the average colour of the brightest
+  // fifth of the page and scale each channel so that average becomes white.
+  // Without this the levels step preserves a warm cast from indoor lighting.
+  function neutralizePaper(data, n) {
+    var l = luminanceOf(data, n);
+    var h = histogram(l, n);
+    var thr = percentileFromHist(h, n, 0.80);
+    var sr = 0, sg = 0, sb = 0, c = 0;
+    for (var i = 0, p = 0; i < n; i++, p += 4) {
+      if (l[i] < thr) continue;
+      sr += data[p]; sg += data[p + 1]; sb += data[p + 2]; c++;
+    }
+    if (!c) return;
+    sr /= c; sg /= c; sb /= c;
+    var mx = Math.max(sr, sg, sb, 1);
+    var kr = Math.min(1.7, mx / Math.max(sr, 1));
+    var kg = Math.min(1.7, mx / Math.max(sg, 1));
+    var kb = Math.min(1.7, mx / Math.max(sb, 1));
+    for (var j = 0, q = 0; j < n; j++, q += 4) {
+      data[q] = Math.min(255, data[q] * kr);
+      data[q + 1] = Math.min(255, data[q + 1] * kg);
+      data[q + 2] = Math.min(255, data[q + 2] * kb);
+    }
+  }
+
   // Levels: map the [lo,hi] input range onto black..white, then apply gamma.
   function levels(data, n, loP, hiP, gamma) {
     var l = luminanceOf(data, n);
@@ -221,9 +246,9 @@
     whiteBalance(data, n);
 
     if (mode === 'color') {
+      neutralizePaper(data, n);
       contrastStretch(data, n, 0.01, 0.99);
-      // push paper to white and ink to black without clipping midtones
-      levels(data, n, 0.06, 0.97, 1.06);
+      levels(data, n, 0.04, 0.98, 1.0);
       var sat = strength === undefined ? 1.0 : strength;
       for (var i = 0, p = 0; i < n; i++, p += 4) {
         var y = data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
@@ -231,11 +256,11 @@
         data[p + 1] = Math.min(255, y + (data[p + 1] - y) * sat);
         data[p + 2] = Math.min(255, y + (data[p + 2] - y) * sat);
       }
-      unsharp(data, canvas.width, canvas.height, 0.85, 1);
+      unsharp(data, canvas.width, canvas.height, 0.45, 1);
     } else if (mode === 'gray') {
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
-      unsharp(data, canvas.width, canvas.height, 0.8, 1);
+      unsharp(data, canvas.width, canvas.height, 0.45, 1);
     } else if (mode === 'bw') {
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
