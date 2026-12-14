@@ -75,6 +75,45 @@
     }
   }
 
+  // Flatten slow illumination changes (a shadow, a lamp on one side) by dividing
+  // the image by a heavily blurred copy of its own brightness. Text is high
+  // frequency and survives; the gradient does not. This is the step that makes a
+  // shadowed page come out white instead of grey.
+  function flattenIllumination(data, w, h, target) {
+    target = target || 236;
+    var n = w * h;
+    var integ = new Float64Array((w + 1) * (h + 1));
+    for (var y = 0; y < h; y++) {
+      var rowSum = 0;
+      for (var x = 0; x < w; x++) {
+        var p = (y * w + x) * 4;
+        rowSum += data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
+        integ[(y + 1) * (w + 1) + (x + 1)] = integ[y * (w + 1) + (x + 1)] + rowSum;
+      }
+    }
+    var R = Math.max(10, Math.round(Math.min(w, h) / 14));
+    for (var yy = 0; yy < h; yy++) {
+      var y0 = yy - R < 0 ? 0 : yy - R, y1 = yy + R > h - 1 ? h - 1 : yy + R;
+      for (var xx = 0; xx < w; xx++) {
+        var x0 = xx - R < 0 ? 0 : xx - R, x1 = xx + R > w - 1 ? w - 1 : xx + R;
+        var area = (x1 - x0 + 1) * (y1 - y0 + 1);
+        var sum = integ[(y1 + 1) * (w + 1) + (x1 + 1)]
+          - integ[y0 * (w + 1) + (x1 + 1)]
+          - integ[(y1 + 1) * (w + 1) + x0]
+          + integ[y0 * (w + 1) + x0];
+        var mean = sum / area;
+        if (mean < 1) mean = 1;
+        var gain = target / mean;
+        if (gain > 3.4) gain = 3.4;
+        if (gain < 0.55) gain = 0.55;
+        var q = (yy * w + xx) * 4;
+        data[q] = Math.min(255, data[q] * gain);
+        data[q + 1] = Math.min(255, data[q + 1] * gain);
+        data[q + 2] = Math.min(255, data[q + 2] * gain);
+      }
+    }
+  }
+
   // Make the paper truly neutral: measure the average colour of the brightest
   // fifth of the page and scale each channel so that average becomes white.
   // Without this the levels step preserves a warm cast from indoor lighting.
@@ -246,6 +285,7 @@
     whiteBalance(data, n);
 
     if (mode === 'color') {
+      flattenIllumination(data, canvas.width, canvas.height, 236);
       neutralizePaper(data, n);
       contrastStretch(data, n, 0.01, 0.99);
       levels(data, n, 0.04, 0.98, 1.0);
@@ -258,10 +298,12 @@
       }
       unsharp(data, canvas.width, canvas.height, 0.45, 1);
     } else if (mode === 'gray') {
+      flattenIllumination(data, canvas.width, canvas.height, 236);
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
       unsharp(data, canvas.width, canvas.height, 0.45, 1);
     } else if (mode === 'bw') {
+      flattenIllumination(data, canvas.width, canvas.height, 236);
       toGray(data, n);
       contrastStretch(data, n, 0.02, 0.98);
       adaptiveBinarize(data, n, canvas.width, canvas.height, 0.90);
