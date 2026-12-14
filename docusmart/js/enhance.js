@@ -323,6 +323,22 @@
 
     if (mode === 'original') return canvas;
 
+    // A colour photograph is not a document. Per-channel white balance and the
+    // saturation pass turn its colours neon, so leave the colour alone and only
+    // sharpen. Documents are near-grey and never trip this.
+    var chromaSum = 0, chromaN = 0, step = Math.max(1, Math.floor(n / 40000));
+    for (var ci = 0, cp = 0; ci < n; ci += step, cp += 4 * step) {
+      var mx0 = Math.max(data[cp], data[cp + 1], data[cp + 2]);
+      var mn0 = Math.min(data[cp], data[cp + 1], data[cp + 2]);
+      if (mx0 > 24) { chromaSum += (mx0 - mn0) / mx0; chromaN++; }
+    }
+    var photoMode = chromaN > 0 && (chromaSum / chromaN) > 0.16;
+
+    if (photoMode) {
+      unsharp(data, canvas.width, canvas.height, 0.2, 1);
+      return canvas;
+    }
+
     whiteBalance(data, n);
 
     if (mode === 'color') {
