@@ -82,51 +82,72 @@
   function flattenIllumination(data, w, h, target) {
     target = target || 236;
     var n = w * h;
-    var integ = new Float64Array((w + 1) * (h + 1));
-    for (var y = 0; y < h; y++) {
-      var rowSum = 0;
-      for (var x = 0; x < w; x++) {
-        var p = (y * w + x) * 4;
-        rowSum += data[p] * 0.299 + data[p + 1] * 0.587 + data[p + 2] * 0.114;
-        integ[(y + 1) * (w + 1) + (x + 1)] = integ[y * (w + 1) + (x + 1)] + rowSum;
-      }
-    }
-    var R = Math.max(12, Math.round(Math.min(w, h) / 16));
+    var lum = luminanceOf(data, n);
 
-    // Only worth doing when the lighting actually varies across the page. On an
-    // evenly lit page this step would just add artefacts.
-    var lo = Infinity, hi = 0;
-    for (var gy = 0; gy <= 4; gy++) {
-      for (var gx = 0; gx <= 4; gx++) {
-        var sx0 = Math.round((w - 1) * gx / 4), sy0 = Math.round((h - 1) * gy / 4);
-        var bx0 = Math.max(0, sx0 - R), bx1 = Math.min(w - 1, sx0 + R);
-        var by0 = Math.max(0, sy0 - R), by1 = Math.min(h - 1, sy0 + R);
-        var barea = (bx1 - bx0 + 1) * (by1 - by0 + 1);
-        var bsum = integ[(by1 + 1) * (w + 1) + (bx1 + 1)]
-          - integ[by0 * (w + 1) + (bx1 + 1)]
-          - integ[(by1 + 1) * (w + 1) + bx0]
-          + integ[by0 * (w + 1) + bx0];
-        var bmean = bsum / barea;
-        if (bmean < lo) lo = bmean;
-        if (bmean > hi) hi = bmean;
+    // Estimate the paper brightness locally with a high percentile per block
+    // instead of a box mean. A mean straddles a hard shadow edge and leaves a
+    // halo; the paper's own brightness does not care which side of the edge it
+    // is on, so the correction tracks the edge without smearing it.
+    var BS = Math.max(6, Math.round(Math.min(w, h) / 70));
+    var gw = Math.ceil(w / BS), gh = Math.ceil(h / BS);
+    var field = new Float32Array(gw * gh);
+    var hb = new Uint32Array(256);
+    for (var by = 0; by < gh; by++) {
+      var y0 = by * BS, y1 = Math.min(h, y0 + BS);
+      for (var bx = 0; bx < gw; bx++) {
+        hb.fill(0);
+        var x0 = bx * BS, x1 = Math.min(w, x0 + BS), cnt = 0;
+        for (var y = y0; y < y1; y++) {
+          var ro = y * w;
+          for (var x = x0; x < x1; x++) { hb[lum[ro + x]]++; cnt++; }
+        }
+        field[by * gw + bx] = cnt ? percentileFromHist(hb, cnt, 0.80) : 0;
       }
     }
-    if (lo < 1 || hi / lo < 1.22) return;
+    // 3x3 max: a block that fell entirely inside thick ink must not drag the
+    // estimate down and punch a white hole in the stroke.
+    var mx = new Float32Array(gw * gh);
+    for (var j = 0; j < gh; j++) {
+      for (var i = 0; i < gw; i++) {
+        var m = 0;
+        for (var dj = -1; dj <= 1; dj++) {
+          var jj = j + dj; if (jj < 0 || jj >= gh) continue;
+          for (var di = -1; di <= 1; di++) {
+            var ii = i + di; if (ii < 0 || ii >= gw) continue;
+            var v0 = field[jj * gw + ii];
+            if (v0 > m) m = v0;
+          }
+        }
+        mx[j * gw + i] = m;
+      }
+    }
+
+    // Only worth doing when the lighting actually varies across the page.
+    var lo = Infinity, hi = 0;
+    for (var k = 0; k < mx.length; k++) {
+      var v = mx[k];
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    if (lo < 1 || hi / lo < 1.18) return;
 
     for (var yy = 0; yy < h; yy++) {
-      var y0 = yy - R < 0 ? 0 : yy - R, y1 = yy + R > h - 1 ? h - 1 : yy + R;
+      var fy = (yy + 0.5) / BS - 0.5;
+      var j0 = Math.floor(fy); if (j0 < 0) j0 = 0; if (j0 > gh - 1) j0 = gh - 1;
+      var j1 = j0 + 1 > gh - 1 ? gh - 1 : j0 + 1;
+      var ty = fy - j0; if (ty < 0) ty = 0; if (ty > 1) ty = 1;
       for (var xx = 0; xx < w; xx++) {
-        var x0 = xx - R < 0 ? 0 : xx - R, x1 = xx + R > w - 1 ? w - 1 : xx + R;
-        var area = (x1 - x0 + 1) * (y1 - y0 + 1);
-        var sum = integ[(y1 + 1) * (w + 1) + (x1 + 1)]
-          - integ[y0 * (w + 1) + (x1 + 1)]
-          - integ[(y1 + 1) * (w + 1) + x0]
-          + integ[y0 * (w + 1) + x0];
-        var mean = sum / area;
-        if (mean < 1) mean = 1;
-        var gain = target / mean;
-        if (gain > 3.2) gain = 3.2;
-        if (gain < 0.65) gain = 0.65;
+        var fx = (xx + 0.5) / BS - 0.5;
+        var i0 = Math.floor(fx); if (i0 < 0) i0 = 0; if (i0 > gw - 1) i0 = gw - 1;
+        var i1 = i0 + 1 > gw - 1 ? gw - 1 : i0 + 1;
+        var tx = fx - i0; if (tx < 0) tx = 0; if (tx > 1) tx = 1;
+        var top = mx[j0 * gw + i0] * (1 - tx) + mx[j0 * gw + i1] * tx;
+        var bot = mx[j1 * gw + i0] * (1 - tx) + mx[j1 * gw + i1] * tx;
+        var est = top * (1 - ty) + bot * ty;
+        if (est < 1) est = 1;
+        var gain = target / est;
+        if (gain > 3.8) gain = 3.8;
+        if (gain < 0.6) gain = 0.6;
         var q = (yy * w + xx) * 4;
         data[q] = Math.min(255, data[q] * gain);
         data[q + 1] = Math.min(255, data[q + 1] * gain);
