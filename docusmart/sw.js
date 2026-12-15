@@ -1,17 +1,17 @@
 /* DocuSmart service worker — offline shell. */
-var CACHE = 'docusmart-v22';
+var CACHE = 'docusmart-v23';
 var ASSETS = [
   './',
   'index.html',
-  'css/app.css?v=22',
-  'js/app.js?v=22',
-  'js/flows.js?v=22',
-  'js/i18n.js?v=22',
-  'js/imageio.js?v=22',
-  'js/warp.js?v=22',
-  'js/detect.js?v=22',
-  'js/enhance.js?v=22',
-  'js/pdf.js?v=22',
+  'css/app.css?v=23',
+  'js/app.js?v=23',
+  'js/flows.js?v=23',
+  'js/i18n.js?v=23',
+  'js/imageio.js?v=23',
+  'js/warp.js?v=23',
+  'js/detect.js?v=23',
+  'js/enhance.js?v=23',
+  'js/pdf.js?v=23',
   'manifest.webmanifest',
   'icons/icon-192.png',
   'icons/icon-512.png'
